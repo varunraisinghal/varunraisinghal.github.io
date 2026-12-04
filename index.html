@@ -4,351 +4,724 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Varun Singhal | Software Engineer</title>
+    <meta name="description" content="Varun Singhal: software engineer building fast, production ML systems. Founder of DAhOme, ex-GEICO and AWS, MS in Computer Science (AI) at USC.">
+    <meta name="theme-color" content="#0a0a0b">
+    <meta property="og:title" content="Varun Singhal | Software Engineer">
+    <meta property="og:description" content="Building ML systems that are fast and correct in production. Founder of DAhOme, ex-GEICO and AWS, MS CS (AI) at USC.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://varunraisinghal.com/">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='34' fill='%2322d3ee'%3EVS%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #0a0a0b;
-            --surface: #141416;
-            --border: #27272a;
+            --surface: #121214;
+            --surface-2: #17171a;
+            --border: #26262b;
+            --border-strong: #34343b;
             --text: #fafafa;
             --text-muted: #a1a1aa;
+            --text-dim: #71717a;
             --accent: #22d3ee;
-            --accent-glow: rgba(34, 211, 238, 0.15);
+            --accent-2: #818cf8;
+            --accent-glow: rgba(34, 211, 238, 0.14);
+            --radius: 16px;
+            --max: 1040px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
             background: var(--bg);
             color: var(--text);
-            min-height: 100vh;
+            line-height: 1.6;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Animated background gradient */
-        .bg-gradient {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
-                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(34, 211, 238, 0.12), transparent),
-                radial-gradient(ellipse 60% 40% at 100% 100%, rgba(99, 102, 241, 0.08), transparent);
-            pointer-events: none;
-            z-index: 0;
-        }
+        ::selection { background: rgba(34, 211, 238, 0.3); color: var(--text); }
+        a { color: inherit; }
+        a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
 
-        /* Noise texture overlay */
+        /* ---------- background ---------- */
+        .bg {
+            position: fixed; inset: 0; pointer-events: none; z-index: 0;
+            background:
+                radial-gradient(ellipse 70% 45% at 50% -10%, rgba(34, 211, 238, 0.13), transparent 70%),
+                radial-gradient(ellipse 50% 35% at 100% 60%, rgba(129, 140, 248, 0.08), transparent 70%),
+                radial-gradient(ellipse 45% 30% at 0% 100%, rgba(34, 211, 238, 0.06), transparent 70%);
+        }
+        .grid {
+            position: absolute; inset: 0; height: 100vh; pointer-events: none; z-index: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+            background-size: 56px 56px;
+            mask-image: radial-gradient(ellipse 65% 45% at 50% 30%, #000 25%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse 65% 45% at 50% 30%, #000 25%, transparent 70%);
+        }
         .noise {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-            opacity: 0.03;
-            pointer-events: none;
-            z-index: 1;
+            position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
 
-        main {
-            position: relative;
-            z-index: 2;
-            max-width: 720px;
-            margin: 0 auto;
-            padding: 80px 24px;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
+        .wrap { position: relative; z-index: 2; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
-        /* Name with serif elegance */
+        /* ---------- nav ---------- */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+            transition: background 0.3s ease, border-color 0.3s ease;
+            border-bottom: 1px solid transparent;
+        }
+        .nav.scrolled {
+            background: rgba(10, 10, 11, 0.72);
+            backdrop-filter: blur(14px) saturate(140%);
+            -webkit-backdrop-filter: blur(14px) saturate(140%);
+            border-bottom-color: var(--border);
+        }
+        .nav-inner {
+            max-width: var(--max); margin: 0 auto; padding: 16px 24px;
+            display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        }
+        .mark {
+            font-family: 'Instrument Serif', serif; font-size: 1.5rem; text-decoration: none; letter-spacing: -0.01em;
+        }
+        .mark span { color: var(--accent); }
+        .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+        .nav-links a {
+            display: block; padding: 8px 12px; border-radius: 999px;
+            font-size: 0.875rem; color: var(--text-muted); text-decoration: none;
+            transition: color 0.2s ease, background 0.2s ease;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--text); background: rgba(255,255,255,0.06); }
+        .nav-links .nav-cta {
+            color: var(--bg); background: var(--accent); font-weight: 600; margin-left: 6px;
+        }
+        .nav-links .nav-cta:hover { color: var(--bg); background: #5ee3f5; }
+
+        /* ---------- hero ---------- */
+        .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 120px 0 72px; }
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: 10px; align-self: flex-start;
+            padding: 6px 14px 6px 10px; border: 1px solid var(--border); border-radius: 999px;
+            background: rgba(18, 18, 20, 0.7);
+            font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-muted);
+            margin-bottom: 28px;
+        }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); animation: pulse 2.2s ease-in-out infinite; }
+        @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
+
         .name {
-            font-family: 'Instrument Serif', serif;
-            font-size: clamp(3rem, 10vw, 5rem);
-            font-weight: 400;
-            letter-spacing: -0.02em;
-            line-height: 1;
-            margin-bottom: 16px;
-            opacity: 0;
-            animation: fadeUp 0.8s ease-out 0.2s forwards;
+            font-family: 'Instrument Serif', serif; font-weight: 400;
+            font-size: clamp(3.4rem, 11vw, 7.5rem); line-height: 0.95; letter-spacing: -0.03em;
+            margin-bottom: 20px;
+        }
+        .name .grad {
+            background: linear-gradient(120deg, #ffffff 0%, #d4d4d8 45%, var(--accent) 100%);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .tagline {
+            font-family: 'Instrument Serif', serif; font-style: italic;
+            font-size: clamp(1.5rem, 3.6vw, 2.25rem); line-height: 1.2; color: var(--text-muted);
+            margin-bottom: 28px; max-width: 760px;
+        }
+        .tagline em { color: var(--text); }
+        .intro { font-size: 1.125rem; color: var(--text-muted); max-width: 640px; margin-bottom: 40px; }
+        .intro strong { color: var(--text); font-weight: 600; }
+
+        .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 13px 20px; border-radius: 12px; text-decoration: none;
+            font-weight: 600; font-size: 0.95rem; border: 1px solid var(--border);
+            background: var(--surface); color: var(--text); cursor: pointer; font-family: inherit;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+        .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #06b6d4); color: var(--bg); border-color: transparent;
+            box-shadow: 0 8px 30px -10px rgba(34, 211, 238, 0.6);
+        }
+        .btn-primary:hover { border-color: transparent; box-shadow: 0 12px 36px -10px rgba(34, 211, 238, 0.75); }
+        .icon-btn { padding: 13px; }
+
+        .scroll-hint {
+            margin-top: 64px; display: inline-flex; align-items: center; gap: 10px;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-dim); text-decoration: none;
+        }
+        .scroll-hint .line { width: 40px; height: 1px; background: linear-gradient(90deg, var(--text-dim), transparent); }
+
+        /* ---------- stats ---------- */
+        .stats {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            border: 1px solid var(--border); border-radius: var(--radius);
+            background: linear-gradient(180deg, rgba(23,23,26,0.9), rgba(18,18,20,0.9));
+            overflow: hidden; margin-bottom: 120px;
+        }
+        .stat { padding: 28px 24px; border-right: 1px solid var(--border); }
+        .stat:last-child { border-right: none; }
+        .stat-num {
+            font-family: 'Instrument Serif', serif; font-size: clamp(2.2rem, 4.5vw, 3rem); line-height: 1;
+            letter-spacing: -0.02em; margin-bottom: 10px;
+        }
+        .stat-num .unit { color: var(--accent); }
+        .stat-label { font-size: 0.85rem; color: var(--text-muted); line-height: 1.45; }
+        .stat-src { display: block; margin-top: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; }
+
+        /* ---------- sections ---------- */
+        section.block { padding-bottom: 120px; }
+        .section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 36px; }
+        .section-num { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--accent); }
+        .section-title { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.2rem); letter-spacing: -0.02em; line-height: 1; }
+        .section-rule { flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); align-self: center; }
+
+        /* spotlight cards */
+        .card {
+            position: relative; border: 1px solid var(--border); border-radius: var(--radius);
+            background: var(--surface); overflow: hidden;
+            transition: border-color 0.3s ease, transform 0.3s ease;
+        }
+        .card::before {
+            content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
+            background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(34, 211, 238, 0.09), transparent 60%);
+        }
+        .card:hover { border-color: var(--border-strong); }
+        .card:hover::before { opacity: 1; }
+        .card > * { position: relative; }
+
+        /* experience */
+        .timeline { display: flex; flex-direction: column; gap: 16px; }
+        .job { padding: 28px 30px; display: grid; grid-template-columns: 200px 1fr; gap: 28px; }
+        .job-meta { display: flex; flex-direction: column; gap: 6px; }
+        .job-dates { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-muted); }
+        .job-loc { font-size: 0.85rem; color: var(--text-dim); }
+        .badge-now {
+            align-self: flex-start; margin-top: 4px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+            color: var(--accent); border: 1px solid rgba(34,211,238,0.35); background: rgba(34,211,238,0.08);
+            padding: 3px 9px; border-radius: 999px;
+        }
+        .job-role { font-size: 1.2rem; font-weight: 600; margin-bottom: 2px; }
+        .job-co { color: var(--accent); }
+        .job-sub { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 14px; }
+        .job ul { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+        .job li { position: relative; padding-left: 20px; color: var(--text-muted); font-size: 0.95rem; }
+        .job li::before { content: ''; position: absolute; left: 0; top: 0.68em; width: 8px; height: 1px; background: var(--accent); }
+        .job li strong { color: var(--text); font-weight: 600; }
+
+        .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .tag {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-muted);
+            padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; background: rgba(255,255,255,0.02);
         }
 
-        .name span {
-            display: inline-block;
-            background: linear-gradient(135deg, var(--text) 0%, var(--text-muted) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        /* research */
+        .paper { padding: 36px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 36px; }
+        .paper-kicker { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 14px; }
+        .paper h3 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(1.7rem, 3.4vw, 2.3rem); line-height: 1.1; margin-bottom: 14px; letter-spacing: -0.01em; }
+        .paper-authors { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 18px; }
+        .paper-authors b { color: var(--text-muted); font-weight: 600; }
+        .paper p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 22px; }
+        .paper-links { display: flex; flex-wrap: wrap; gap: 10px; }
+        .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
+        .metric { padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+        .metric-num { font-family: 'Instrument Serif', serif; font-size: 2.1rem; line-height: 1; margin-bottom: 6px; }
+        .metric-num .unit { color: var(--accent); }
+        .metric-label { font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; }
+        .metric.wide { grid-column: 1 / -1; }
+
+        /* projects */
+        .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .project-card { padding: 26px; display: flex; flex-direction: column; text-align: left; font: inherit; color: inherit; width: 100%; }
+        button.project-card { cursor: pointer; }
+        .project-icon {
+            width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 20px;
+            background: rgba(34,211,238,0.08); border: 1px solid rgba(34,211,238,0.25); color: var(--accent);
+        }
+        .project-icon svg { width: 22px; height: 22px; }
+        .project-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        .project-card p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 20px; flex: 1; }
+        .project-card .tags { margin-top: auto; }
+        .project-card.locked { border-style: dashed; }
+        .project-card.locked:hover { border-color: var(--accent); }
+        .unlock {
+            margin-top: 16px; display: inline-flex; align-items: center; gap: 8px;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent);
         }
 
-        /* Role tag */
-        .role {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
-            color: var(--accent);
-            margin-bottom: 32px;
-            opacity: 0;
-            animation: fadeUp 0.8s ease-out 0.4s forwards;
-        }
+        /* education + skills */
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .edu { padding: 28px; }
+        .edu-school { font-size: 1.1rem; font-weight: 600; margin-bottom: 4px; }
+        .edu-degree { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 14px; }
+        .edu-row { display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-dim); }
+        .edu-row .hl { color: var(--accent); }
 
-        .role::before {
-            content: '';
-            width: 8px;
-            height: 8px;
-            background: var(--accent);
-            border-radius: 50%;
-            animation: pulse 2s ease-in-out infinite;
-        }
+        .skills { padding: 28px; margin-top: 16px; display: grid; grid-template-columns: 160px 1fr; gap: 18px 24px; align-items: start; }
+        .skills dt { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-muted); padding-top: 4px; }
+        .skills dd { display: flex; flex-wrap: wrap; gap: 6px; }
 
-        @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(0.8); }
+        /* contact */
+        .contact { padding: 64px 40px; text-align: center; margin-bottom: 40px;
+            background:
+                radial-gradient(ellipse 60% 80% at 50% 0%, rgba(34,211,238,0.12), transparent 70%),
+                var(--surface);
         }
+        .contact h2 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.02; letter-spacing: -0.02em; margin-bottom: 16px; }
+        .contact h2 em { color: var(--accent); }
+        .contact p { color: var(--text-muted); max-width: 520px; margin: 0 auto 32px; }
+        .contact .actions { justify-content: center; }
 
-        /* Bio text */
-        .bio {
-            font-size: 1.125rem;
-            line-height: 1.7;
-            color: var(--text-muted);
-            max-width: 540px;
-            margin-bottom: 48px;
-            opacity: 0;
-            animation: fadeUp 0.8s ease-out 0.6s forwards;
-        }
-
-        .bio strong {
-            color: var(--text);
-            font-weight: 500;
-        }
-
-        /* Links grid */
-        .links {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-bottom: 48px;
-            opacity: 0;
-            animation: fadeUp 0.8s ease-out 0.8s forwards;
-        }
-
-        .link-card {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 16px 20px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            text-decoration: none;
-            color: var(--text);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .link-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: var(--accent-glow);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .link-card:hover {
-            border-color: var(--accent);
-            transform: translateY(-2px);
-        }
-
-        .link-card:hover::before {
-            opacity: 1;
-        }
-
-        .link-card svg {
-            width: 20px;
-            height: 20px;
-            flex-shrink: 0;
-            position: relative;
-            z-index: 1;
-        }
-
-        .link-card .label {
-            font-weight: 500;
-            font-size: 0.95rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .link-card .arrow {
-            margin-left: auto;
-            color: var(--text-muted);
-            transition: transform 0.3s ease, color 0.3s ease;
-            position: relative;
-            z-index: 1;
-        }
-
-        .link-card:hover .arrow {
-            transform: translateX(4px);
-            color: var(--accent);
-        }
-
-        /* Resume button - full width */
-        .resume-btn {
-            grid-column: 1 / -1;
-            background: linear-gradient(135deg, var(--accent) 0%, #06b6d4 100%);
-            border: none;
-            color: var(--bg);
-            font-weight: 600;
-            justify-content: center;
-        }
-
-        .resume-btn::before {
-            display: none;
-        }
-
-        .resume-btn:hover {
-            border-color: transparent;
-            filter: brightness(1.1);
-        }
-
-        .resume-btn .arrow {
-            color: var(--bg);
-        }
-
-        .resume-btn:hover .arrow {
-            color: var(--bg);
-        }
-
-        /* Footer */
         footer {
-            margin-top: auto;
-            padding-top: 48px;
-            opacity: 0;
-            animation: fadeUp 0.8s ease-out 1s forwards;
+            display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+            padding: 28px 0 40px; border-top: 1px solid var(--border);
+            font-size: 0.85rem; color: var(--text-dim);
         }
+        footer .loc { display: inline-flex; align-items: center; gap: 6px; }
+        footer svg { width: 14px; height: 14px; }
 
-        .location {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.875rem;
-            color: var(--text-muted);
+        /* ---------- reveal ---------- */
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s cubic-bezier(.2,.7,.2,1), transform 0.8s cubic-bezier(.2,.7,.2,1); }
+        .reveal.in { opacity: 1; transform: none; }
+        .hero .reveal:nth-child(2) { transition-delay: 0.08s; }
+        .hero .reveal:nth-child(3) { transition-delay: 0.16s; }
+        .hero .reveal:nth-child(4) { transition-delay: 0.24s; }
+        .hero .reveal:nth-child(5) { transition-delay: 0.32s; }
+        .hero .reveal:nth-child(6) { transition-delay: 0.4s; }
+
+        /* ---------- vault dialog ---------- */
+        .vault {
+            border: 1px solid var(--border); border-radius: 18px; background: var(--surface); color: var(--text);
+            padding: 0; margin: auto; width: min(580px, calc(100vw - 32px)); max-height: calc(100vh - 48px);
         }
-
-        .location svg {
-            width: 14px;
-            height: 14px;
+        .vault::backdrop { background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(5px); }
+        .vault-inner { padding: 30px; }
+        .vault-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 6px; }
+        .vault h2 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 2.1rem; line-height: 1.1; }
+        .vault-close { background: none; border: none; color: var(--text-muted); font-size: 1.6rem; line-height: 1; cursor: pointer; padding: 4px; }
+        .vault-close:hover { color: var(--text); }
+        .vault-sub { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 20px; }
+        .vault form { display: flex; gap: 8px; }
+        .vault input {
+            flex: 1; min-width: 0; font: inherit; padding: 12px 14px; background: var(--bg);
+            border: 1px solid var(--border); border-radius: 10px; color: var(--text);
         }
-
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .vault input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+        .vault button[type=submit] {
+            font: inherit; font-weight: 600; padding: 12px 18px; border: none; border-radius: 10px;
+            background: var(--accent); color: var(--bg); cursor: pointer;
         }
+        .vault button[type=submit]:disabled { opacity: 0.6; cursor: wait; }
+        .vault-error { color: #f87171; font-size: 0.85rem; min-height: 1.2em; margin-top: 8px; }
+        .projects { display: flex; flex-direction: column; gap: 12px; }
+        .project {
+            display: block; padding: 16px 18px; background: var(--bg); border: 1px solid var(--border);
+            border-radius: 12px; color: var(--text); text-decoration: none;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .project:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .project-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 6px; }
+        .project-title { font-weight: 600; }
+        .project-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent); }
+        .project-desc { color: var(--text-muted); font-size: 0.9rem; line-height: 1.55; margin-bottom: 8px; }
+        .project-stack { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-dim); }
 
-        /* Responsive */
-        @media (max-width: 480px) {
-            main {
-                padding: 60px 20px;
-            }
-            
-            .links {
-                grid-template-columns: 1fr;
-            }
-            
-            .bio {
-                font-size: 1rem;
-            }
+        /* ---------- responsive ---------- */
+        @media (max-width: 900px) {
+            .projects-grid { grid-template-columns: 1fr 1fr; }
+            .paper { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: 1fr 1fr; }
+            .stat:nth-child(2) { border-right: none; }
+            .stat:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+        }
+        @media (max-width: 720px) {
+            .nav-links li:not(.keep) { display: none; }
+            .job { grid-template-columns: 1fr; gap: 12px; padding: 24px; }
+            .job-meta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+            .badge-now { margin-top: 0; }
+            .two-col, .projects-grid { grid-template-columns: 1fr; }
+            .skills { grid-template-columns: 1fr; gap: 8px; }
+            .skills dd { margin-bottom: 10px; }
+            .paper { padding: 26px; }
+            .contact { padding: 48px 22px; }
+            section.block { padding-bottom: 88px; }
+            .stats { margin-bottom: 88px; }
+        }
+        @media (max-width: 420px) {
+            .stats { grid-template-columns: 1fr; }
+            .stat { border-right: none !important; border-bottom: 1px solid var(--border); }
+            .stat:last-child { border-bottom: none; }
+            .metrics { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .reveal { opacity: 1; transform: none; transition: none; }
+            .dot { animation: none; }
+            .btn, .card, .project { transition: none; }
         }
     </style>
 </head>
 <body>
-    <div class="bg-gradient"></div>
+    <div class="bg"></div>
     <div class="noise"></div>
-    
-    <main>
-        <h1 class="name"><span>Varun Singhal</span></h1>
-        
-        <div class="role">Software Engineer</div>
-        
-        <p class="bio">
-            Building intelligent systems at the intersection of <strong>AI and scalable infrastructure</strong>. 
-            MS in Computer Science (AI) at USC. Previously a software engineer at <strong>GEICO</strong>, shipping ML and backend services, and 
-            built data pipelines at <strong>AWS</strong>. Passionate about turning complex problems into elegant solutions.
-        </p>
-        
-        <div class="links">
-            <a href="https://linkedin.com/in/varunraisinghal" target="_blank" rel="noopener" class="link-card">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                </svg>
-                <span class="label">LinkedIn</span>
-                <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-            </a>
-            
-            <a href="https://github.com/varunraisinghal" target="_blank" rel="noopener" class="link-card">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                </svg>
-                <span class="label">GitHub</span>
-                <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-            </a>
-            
-            <a href="mailto:varunraisinghal12@gmail.com" class="link-card">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="2" y="4" width="20" height="16" rx="2"/>
-                    <path d="m22 6-10 7L2 6"/>
-                </svg>
-                <span class="label">Email</span>
-                <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-            </a>
-            
-            <a href="VarunSinghalResume.pdf" download class="link-card resume-btn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                    <polyline points="7 10 12 15 17 10"/>
-                    <line x1="12" y1="15" x2="12" y2="3"/>
-                </svg>
-                <span class="label">Download Resume</span>
-                <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-            </a>
+
+    <header class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="#top" class="mark" aria-label="Varun Singhal, back to top">V<span>.</span>S</a>
+            <ul class="nav-links">
+                <li><a href="#work">Work</a></li>
+                <li><a href="#research">Research</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li class="keep"><a href="VarunSinghalResume.pdf" class="nav-cta" download>Résumé</a></li>
+            </ul>
         </div>
-        
-        <footer>
-            <div class="location">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                    <circle cx="12" cy="10" r="3"/>
-                </svg>
-                San Diego & Los Angeles, CA
+    </header>
+
+    <div class="wrap" id="top">
+        <div class="grid"></div>
+
+        <!-- ================= HERO ================= -->
+        <section class="hero">
+            <div class="eyebrow reveal"><span class="dot"></span>MS CS (AI) @ USC · Founder of DAhOme</div>
+            <h1 class="name reveal"><span class="grad">Varun Singhal</span></h1>
+            <p class="tagline reveal">I build machine learning systems that are <em>fast</em> and <em>correct</em> in production.</p>
+            <p class="intro reveal">
+                At <strong>GEICO</strong>, I took a live insurance-quote pipeline from <strong>~30 seconds to under 13</strong>,
+                cut its compute cost in half, and led an ML pricing model from backtest to production across teams.
+                Before that, I built database and storage pipelines for Fortune 500 customers at <strong>AWS</strong>.
+                Now I'm building <strong>DAhOme</strong>, a marketplace for tokenized real estate, while finishing an
+                MS in Computer Science (AI) at <strong>USC</strong>, where I co-authored research on vision-language models for recommendation.
+            </p>
+            <div class="actions reveal">
+                <a href="VarunSinghalResume.pdf" download class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Download résumé
+                </a>
+                <a href="mailto:varunraisinghal12@gmail.com" class="btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+                    Email me
+                </a>
+                <a href="https://linkedin.com/in/varunraisinghal" target="_blank" rel="noopener" class="btn icon-btn" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </a>
+                <a href="https://github.com/varunraisinghal" target="_blank" rel="noopener" class="btn icon-btn" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
             </div>
+            <a href="#impact" class="scroll-hint reveal"><span class="line"></span>Selected results</a>
+        </section>
+
+        <!-- ================= STATS ================= -->
+        <div class="stats reveal" id="impact">
+            <div class="stat">
+                <div class="stat-num">30s<span class="unit">→</span>13s</div>
+                <div class="stat-label">End-to-end quote latency, under a 15s SLA</div>
+                <span class="stat-src">GEICO</span>
+            </div>
+            <div class="stat">
+                <div class="stat-num">50<span class="unit">%+</span></div>
+                <div class="stat-label">Compute cost removed from the same system</div>
+                <span class="stat-src">GEICO</span>
+            </div>
+            <div class="stat">
+                <div class="stat-num">+54.9<span class="unit">%</span></div>
+                <div class="stat-label">Recall@10 over a BERT baseline</div>
+                <span class="stat-src">VLM4Rec · arXiv</span>
+            </div>
+            <div class="stat">
+                <div class="stat-num">&lt;10<span class="unit">ms</span></div>
+                <div class="stat-label">Arbitrage detection across three exchanges</div>
+                <span class="stat-src">C++ engine</span>
+            </div>
+        </div>
+
+        <!-- ================= EXPERIENCE ================= -->
+        <section class="block" id="work">
+            <div class="section-head reveal">
+                <span class="section-num">01</span><h2 class="section-title">Experience</h2><span class="section-rule"></span>
+            </div>
+            <div class="timeline">
+                <article class="card job reveal">
+                    <div class="job-meta">
+                        <span class="job-dates">Feb 2026 – Present</span>
+                        <span class="badge-now">Now</span>
+                    </div>
+                    <div>
+                        <h3 class="job-role">Founder &amp; CEO · <span class="job-co">DAhOme</span></h3>
+                        <p class="job-sub">A two-sided marketplace for tokenized real estate.</p>
+                        <ul>
+                            <li>Investors buy shares of individual US rental properties <strong>starting at $50</strong> and receive rental income; asset managers list, tokenize, and crowdfund properties from a self-serve dashboard.</li>
+                            <li>Compliance is built into the tokens (<strong>ERC-3643 security tokens on Polygon</strong>), while the product stays crypto-invisible: no wallets, gas fees, or seed phrases.</li>
+                            <li>Building the web app, mobile app, and smart contracts from the ground up.</li>
+                        </ul>
+                        <div class="tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">React Native</span><span class="tag">Solidity</span><span class="tag">Polygon</span></div>
+                    </div>
+                </article>
+
+                <article class="card job reveal">
+                    <div class="job-meta">
+                        <span class="job-dates">May 2024 – Aug 2025</span>
+                        <span class="job-loc">San Francisco, CA</span>
+                    </div>
+                    <div>
+                        <h3 class="job-role">Software Engineer · <span class="job-co">GEICO</span></h3>
+                        <p class="job-sub">Production quote orchestration and ML pricing.</p>
+                        <ul>
+                            <li>Cut end-to-end quote latency from <strong>~30s to under 13s</strong> and compute cost by <strong>50%+</strong>, meeting a &lt;15s SLA without changing quote results.</li>
+                            <li>Re-architected the critical path: removed unnecessary service calls, <strong>parallelized independent requests</strong>, eliminated duplicate computation, and deferred work that didn't affect the initial price.</li>
+                            <li>Built an <strong>ML scoring model</strong> that prices from a reduced set of key fields so quotes stop failing on missing data; backtested it against <strong>2 years</strong> of agent-quoted premiums and led it across teams into production.</li>
+                            <li>Productionized ML and backend services for high-volume inference on AWS.</li>
+                        </ul>
+                        <div class="tags"><span class="tag">Python</span><span class="tag">AWS SageMaker</span><span class="tag">Lambda</span><span class="tag">DynamoDB</span><span class="tag">REST APIs</span><span class="tag">CI/CD</span></div>
+                    </div>
+                </article>
+
+                <article class="card job reveal">
+                    <div class="job-meta">
+                        <span class="job-dates">May 2023 – Aug 2023</span>
+                        <span class="job-loc">Seattle, WA</span>
+                    </div>
+                    <div>
+                        <h3 class="job-role">Software Engineering Intern · <span class="job-co">Amazon Web Services</span></h3>
+                        <p class="job-sub">Enterprise database and storage onboarding.</p>
+                        <ul>
+                            <li>Worked directly with <strong>Fortune 500</strong> customers to design and provision production database and storage pipelines, onboarding <strong>5 customer workloads</strong>.</li>
+                            <li>Built automated CloudWatch and GuardDuty health checks that cut failure-detection time by <strong>~40%</strong>.</li>
+                        </ul>
+                        <div class="tags"><span class="tag">AWS</span><span class="tag">CloudWatch</span><span class="tag">GuardDuty</span><span class="tag">Data pipelines</span></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= RESEARCH ================= -->
+        <section class="block" id="research">
+            <div class="section-head reveal">
+                <span class="section-num">02</span><h2 class="section-title">Research</h2><span class="section-rule"></span>
+            </div>
+            <article class="card paper reveal">
+                <div>
+                    <div class="paper-kicker">arXiv · March 2026</div>
+                    <h3>VLM4Rec: Multimodal Semantic Representation for Recommendation with Large Vision-Language Models</h3>
+                    <div class="paper-authors">Ty Valencia, Burak Barlas, <b>Varun Singhal</b>, Ruchir Bhatia, Wei Yang</div>
+                    <p>
+                        Instead of fusing raw image and text features, VLM4Rec uses a vision-language model to describe each item
+                        in plain language, then embeds those descriptions for preference-aware retrieval. I built the GPU pipeline:
+                        4-bit quantized LLaVA-NeXT 7B on an RTX 5080, batching 4,708 catalog items and caching embeddings so
+                        expensive inference runs offline.
+                    </p>
+                    <div class="paper-links">
+                        <a class="btn" href="https://arxiv.org/abs/2603.12625" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            Read the paper
+                        </a>
+                        <a class="btn" href="https://github.com/tyvalencia/enhancing-mm-rec-sys" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            Code
+                        </a>
+                    </div>
+                </div>
+                <div class="metrics">
+                    <div class="metric"><div class="metric-num">0.354</div><div class="metric-label">Recall@10</div></div>
+                    <div class="metric"><div class="metric-num">0.275</div><div class="metric-label">NDCG@10</div></div>
+                    <div class="metric"><div class="metric-num">12</div><div class="metric-label">text, vision &amp; fusion approaches compared</div></div>
+                    <div class="metric"><div class="metric-num">2,914</div><div class="metric-label">users evaluated</div></div>
+                    <div class="metric wide"><div class="metric-num">+54.9<span class="unit">%</span></div><div class="metric-label">Recall@10 improvement over the BERT baseline</div></div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ================= PROJECTS ================= -->
+        <section class="block" id="projects">
+            <div class="section-head reveal">
+                <span class="section-num">03</span><h2 class="section-title">Projects</h2><span class="section-rule"></span>
+            </div>
+            <div class="projects-grid">
+                <article class="card project-card reveal">
+                    <div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+                    <h3>Low-Latency Arbitrage Engine</h3>
+                    <p>Graph-based arbitrage detection over a real-time market-data pipeline spanning Binance, Coinbase, and Kraken, with &lt;10ms detection and &lt;300ms execution.</p>
+                    <div class="tags"><span class="tag">C++</span><span class="tag">Graph algorithms</span><span class="tag">Real-time data</span></div>
+                </article>
+                <article class="card project-card reveal">
+                    <div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+                    <h3>Prediction Market Scanner</h3>
+                    <p>Ingests, normalizes, and semantically matches Polymarket and Kalshi markets in real time; event-level filtering cut LLM calls by ~80% while keeping false matches low.</p>
+                    <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">LLMs</span></div>
+                </article>
+                <button type="button" class="card project-card locked reveal" id="projectsBtn" aria-haspopup="dialog">
+                    <div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+                    <h3>CSCI 571 Web Apps</h3>
+                    <p>Three full-stack apps from USC's Web Technologies course, deployed on Google Cloud Run: a wildlife field guide, a game explorer, and a TV show explorer.</p>
+                    <div class="tags"><span class="tag">Node.js</span><span class="tag">Flask</span><span class="tag">Firestore</span><span class="tag">Cloud Run</span></div>
+                    <span class="unlock">Password protected · Unlock →</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= EDUCATION + SKILLS ================= -->
+        <section class="block" id="education">
+            <div class="section-head reveal">
+                <span class="section-num">04</span><h2 class="section-title">Education &amp; Skills</h2><span class="section-rule"></span>
+            </div>
+            <div class="two-col">
+                <article class="card edu reveal">
+                    <div class="edu-school">University of Southern California</div>
+                    <div class="edu-degree">M.S. Computer Science, Artificial Intelligence</div>
+                    <div class="edu-row"><span>Jan 2025 – Dec 2026</span><span class="hl">AI · ML · Quantum Computing + Cryptography</span></div>
+                </article>
+                <article class="card edu reveal">
+                    <div class="edu-school">University of California, San Diego</div>
+                    <div class="edu-degree">B.S. Computer Science</div>
+                    <div class="edu-row"><span>2020 – 2024</span><span class="hl">GPA 3.83 · Provost Honors</span></div>
+                </article>
+            </div>
+            <dl class="card skills reveal">
+                <dt>Languages</dt>
+                <dd><span class="tag">C/C++</span><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span></dd>
+                <dt>ML &amp; GPU</dt>
+                <dd><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">Hugging Face</span><span class="tag">CUDA</span><span class="tag">Vision-language models</span><span class="tag">Recommender systems</span><span class="tag">Quantization</span><span class="tag">NVIDIA Nsight</span></dd>
+                <dt>Systems</dt>
+                <dd><span class="tag">AWS SageMaker</span><span class="tag">Lambda</span><span class="tag">DynamoDB</span><span class="tag">Google Cloud Run</span><span class="tag">Linux</span><span class="tag">CI/CD</span><span class="tag">Performance profiling</span></dd>
+            </dl>
+        </section>
+
+        <!-- ================= CONTACT ================= -->
+        <section class="card contact reveal" id="contact">
+            <h2>Let's build something <em>fast</em>.</h2>
+            <p>I'm always up for talking about ML systems, low-latency engineering, or what I'm building at DAhOme.</p>
+            <div class="actions">
+                <a href="mailto:varunraisinghal12@gmail.com" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+                    varunraisinghal12@gmail.com
+                </a>
+                <a href="https://linkedin.com/in/varunraisinghal" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+                <a href="https://github.com/varunraisinghal" target="_blank" rel="noopener" class="btn">GitHub</a>
+            </div>
+        </section>
+
+        <footer>
+            <span class="loc">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                San Diego &amp; Los Angeles, CA
+            </span>
+            <span>© <span id="year">2026</span> Varun Singhal</span>
         </footer>
-    </main>
+    </div>
+
+    <!-- ================= CSCI 571 VAULT ================= -->
+    <dialog class="vault" id="vault" aria-labelledby="vaultTitle">
+        <div class="vault-inner">
+            <div class="vault-head">
+                <h2 id="vaultTitle">CSCI 571 Projects</h2>
+                <button type="button" class="vault-close" id="vaultClose" aria-label="Close">&times;</button>
+            </div>
+            <div id="vaultLocked">
+                <p class="vault-sub">These projects are password protected for now.</p>
+                <form id="vaultForm">
+                    <input type="password" id="vaultPassword" placeholder="Password" autocomplete="current-password" aria-label="Password" required>
+                    <button type="submit" id="vaultSubmit">Unlock</button>
+                </form>
+                <div class="vault-error" id="vaultError" role="alert"></div>
+            </div>
+            <div id="vaultOpen" hidden>
+                <p class="vault-sub">Full-stack web apps from USC CSCI 571 (Web Technologies), deployed on Google Cloud Run.</p>
+                <div class="projects" id="projectsList"></div>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+        // Nav background on scroll + active section highlight
+        (function () {
+            var nav = document.getElementById('nav');
+            var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 24); };
+            onScroll();
+            window.addEventListener('scroll', onScroll, { passive: true });
+
+            var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+            if ('IntersectionObserver' in window) {
+                var spy = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (e) {
+                        if (!e.isIntersecting) return;
+                        links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id); });
+                    });
+                }, { rootMargin: '-45% 0px -50% 0px' });
+                links.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) spy.observe(s); });
+
+                // Reveal on scroll
+                var reveal = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); } });
+                }, { threshold: 0.12 });
+                document.querySelectorAll('.reveal').forEach(function (el) { reveal.observe(el); });
+            } else {
+                document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+            }
+
+            // Cursor spotlight on cards
+            document.querySelectorAll('.card').forEach(function (card) {
+                card.addEventListener('pointermove', function (e) {
+                    var r = card.getBoundingClientRect();
+                    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+                    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+                });
+            });
+
+            document.getElementById('year').textContent = new Date().getFullYear();
+        })();
+
+        // The CSCI 571 project list is encrypted (PBKDF2-SHA256 + AES-256-GCM); the password decrypts it in the browser.
+        (function () {
+            var VAULT = {"s":"Aa03wIqlPzHVT61UnFBu9Q==","i":"23Tt7wg9T0MOkb97","n":310000,"c":"G9C5w+TkCXVnrlHNOwGfPUVLOL5qgNUmb0x2VBxNG9MnN+QNc4byxA8OJqDFEitRP6Qg2c6tzJm/lqwBKSC8Yram80R+wzg1Mm4Gd1bMwhzHCBWd4sy2RpTK02e1GJexOSB+ZdXM9lrIJwcXMZJg7af7AX/7do8TjbB2pbREiVR0PY2MhIWEmWuoAv5jGzqci3JI3MxaStnaMxmRZqGQzNxmWTwklvPk/pniL2Q7D3rpUSV5Uy/e2vlFxS0oIQdWXK2wsFkRPFys8l21UWgCIejRcQN9ykQ9uKifxcwsXFcf2zcJzWepEn5wOMl678IjQgb2NREcD2MV6EmJiRqJLJA5le8OyQCdwT1DiHAznAYYYkpIZuTBx3e9cVMBLmJIOzgJHgnWGDypXm6rPS9VmWk9ZewsJRnCElQJRLtDUVE/NpAcKTyUWIm92F+i+hSfQ9uu9mjLlE9PydD63WgKWe6+RdTmaCeYq/DBRtRHIFOruMkjpcOpsw5yx9FRcik6Qwh2F7EoU5jDDagERhXReuwPk8TYtKh+IQO9dW4OweTILnnOVTjif9Ltw/BSUgu619GOQoak0JKPR1sHrF1pn4gZqhFbAK+puIwTk4B+OC/XyaP4/Ywsarpip8vAJzVwJ95hLkiZzrtqudx4vnQcOmY+KSOVWO6GJHjUzRE4IWcA+MMRF1QrukPo0uBOADDLgxQsz1voFGhvKfGeaduaq01XQRnXHx8SYy2f4SzNQIs5t9CFKkJgYPWQ1YsqzL2BH16gfoXrn8Jt2UI+diqrqCVZ3UUf5TI5Gdx85y5Wc2OwgMmpuRbC3JEohInxHqgOM/rw15U5fF1WXOoCdLg0xRwIYV3LnujnvXeZ4GHWSFoHnNrkkbPFJvbRVf5w52r0VH13cv+5YHWWrBvnsEQE2vVz+7VjmuEjLGczjsvSkXixYoTRrE68ywnI69F//8+9rSow0//htW42xJPVkraUHs7sqKU8fLNCnE55KYUDhDv1ZoU/3iob9j+qChEpFVzphmWx2iKgzjGNGD0L6c2C4mkCJZNG9Hj5813PYifz55cqf0bGOAi3vRkCz1jwFifSkgvp0Hr42ecbCb4ObSqijeue1u7aEvBfKjnyWiH0szaU2uHbT4SDUCaphIGGl52RavhCn4PyY8s9GXdnEjFe3GIXfTENVOkylQG/HPR6aXkWf6lLtzlvQdrLwJvLmsRo5at3eHm45LGQN4ujkv83H/2B3+1PI9JX2b495QB8i5fqK9w9imjfab01pDgd0dxPKTXp/eVJRWyQJI37iOwqOWRn7yVVpB6HA3l4Kf2kZ2Pzi0wTLiQPrwG6wQQTAskXdWcPDtPTM5FupXq+6OCVekl9iRJQgLBU4sDnmJa2VOJ2F/8/5rLEbYYJD1uDlkqOHqvu+5dG8Yg1onkwt0A8xdxP01K/+iQ4yr1Hhki/QRRpAbsCOPrmpyPDq22oJLHAyW2wuhmroBPhqmmdZyyGg93qig0fJX+v+MCII3JAqDXs+q/VLQxZ9PF1zO2nACoz7BJGOM1ad2ba2cRdJV5tGarJq5jw8fKpgab2EPeZSbdbZ+V66AblaVBg494WWKn0ohovQDbH+v3S21aRJXkgsnXYBa64lCq3OE2wyk6y9maV2A6ZgDvESQI+ZuQ2zwVAY1CCtMYE3NHjnejNswI0m5R9xgi2k/1NnOHN87+PJstKxxSQP52itlEHkI/tFJrUbLoUNgE1ZvVaKkUT0x/3BSyFfejGHEgHz/MgFR9xzo4Sursv6Ju81NjlOFUEbp2+sfJAFMiTAM4qXwAjWzNnlA04WYibJomYaI0Sg6gr6sd0ARg4ZDNTokXGs5GqhkrQ04xVpYd5wFeP1n/lqUSy/bZhp+xwUnflUNUlpxB2Wa3kPPmZM0yx0iXiTBwMHSaXnvNDVWurdoQ2oHoggYZBII/2LSdicqf5XJA5Q5+AqBLnzCq9G0l3p4Dcq3Tg1uP3QIN1A7NPzcj0dHAoe64s2gBM+rPkqhOF9XrNn5mwfaIG+kfRQ/yvv4Tt7MuC9Q6xOABN3N4m2it+5AoJ2WjKk3CIsyHJVyX2d7njdDmzvKToclSIWm1JuiSYK6AO6gop3CLi4nkhvLDgJaMMJzTEN1dS07kVOpYkBAd6"};
+            var dialog = document.getElementById('vault');
+            var form = document.getElementById('vaultForm');
+            var input = document.getElementById('vaultPassword');
+            var submit = document.getElementById('vaultSubmit');
+            var error = document.getElementById('vaultError');
+            var unlocked = false;
+
+            function bytes(b64) {
+                return Uint8Array.from(atob(b64), function (c) { return c.charCodeAt(0); });
+            }
+
+            async function decrypt(password) {
+                var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+                var key = await crypto.subtle.deriveKey(
+                    { name: 'PBKDF2', salt: bytes(VAULT.s), iterations: VAULT.n, hash: 'SHA-256' },
+                    base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+                var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(VAULT.i) }, key, bytes(VAULT.c));
+                return new TextDecoder().decode(plain);
+            }
+
+            document.getElementById('projectsBtn').addEventListener('click', function () {
+                dialog.showModal();
+                if (!unlocked) input.focus();
+            });
+            document.getElementById('vaultClose').addEventListener('click', function () { dialog.close(); });
+            dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                error.textContent = '';
+                submit.disabled = true;
+                try {
+                    document.getElementById('projectsList').innerHTML = await decrypt(input.value);
+                    document.getElementById('vaultLocked').hidden = true;
+                    document.getElementById('vaultOpen').hidden = false;
+                    unlocked = true;
+                } catch (err) {
+                    error.textContent = 'Incorrect password.';
+                    input.select();
+                } finally {
+                    submit.disabled = false;
+                }
+            });
+        })();
+    </script>
 </body>
 </html>
