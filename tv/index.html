@@ -38,7 +38,7 @@
   </section>
 
   <section id="ready" hidden>
-    <p>The extension is installed. You're good to go.</p>
+    <p>You're set up. Pick your services and it does the rest.</p>
     <button class="btn" id="open">Start</button>
   </section>
 
@@ -48,12 +48,13 @@
   </section>
 
   <section id="manual" hidden>
+    <p id="old" hidden><b>You have an older version.</b> On the extensions page, remove it first, then follow these steps.</p>
     <p>One-time setup, about a minute. Your passwords stay with each streaming service.</p>
     <a class="btn" href="tv-stats.zip" download>Download the extension</a>
     <ol>
       <li><div>Open <code>chrome://extensions</code><button class="copy" id="copy">Copy</button><small>Paste it in the address bar. Chrome won't let a website link there.</small></div></li>
       <li><div>Turn on <b>Developer mode</b><small>The switch is in the top right.</small></div></li>
-      <li><div>Drag <b>tv-stats.zip</b> onto that page<small>The test page opens by itself. If nothing happens, unzip the file, click Load unpacked and pick the folder.</small></div></li>
+      <li><div>Drag <b>tv-stats.zip</b> onto that page<small>TV stats opens by itself. If nothing happens, unzip the file, click Load unpacked and pick the folder.</small></div></li>
     </ol>
   </section>
 </main>
@@ -66,8 +67,10 @@
   const phone = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
   function show() {
-    const installed = !!document.documentElement.dataset.tvStats;
-    const view = phone ? "phone" : installed ? "ready" : STORE_URL ? "store" : "manual";
+    const version = document.documentElement.dataset.tvStats;
+    const current = version && version.localeCompare("0.3.0", undefined, { numeric: true }) >= 0;
+    $("old").hidden = !version || !!current;
+    const view = phone ? "phone" : current ? "ready" : STORE_URL ? "store" : "manual";
     for (const id of ["phone", "ready", "store", "manual"]) $(id).hidden = id !== view;
   }
   if (STORE_URL) $("storeLink").href = STORE_URL;
