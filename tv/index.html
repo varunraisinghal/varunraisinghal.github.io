@@ -43,7 +43,8 @@
   .copybox code { font: 500 16px/1 'Plus Jakarta Sans', sans-serif; user-select: text; }
   .copybox b { background: #22d3ee; color: #0a0a0b; padding: 12px 18px; border-radius: 6px; font-size: 16px; line-height: 1; }
   .copybox:hover b { background: #f5d90a; }
-  .foot { margin-top: 72px; font-size: 15px; }
+  .foot { margin-top: 56px; font-size: 16px; max-width: 60ch; }
+  .foot + .foot { margin-top: 16px; }
   .foot a { color: inherit; }
   .old { color: #fafafa; border-left: 4px solid #f5d90a; padding-left: 16px; margin-bottom: 24px; }
 </style>
@@ -69,7 +70,7 @@
   </section>
 
   <section id="manual" hidden>
-    <p class="old" id="old" hidden>There's a new version. Do these steps again. It takes the place of the old one. If Chrome complains, remove the old one first.</p>
+    <p class="old" id="old" hidden><b>There's a new version.</b> Do these steps again. You don't need to delete the old one, the new one takes its place and keeps your stats.</p>
     <p>What you watched, for how long, and when, from every app you use. Setup takes about a minute, once. Your passwords stay with each app.</p>
     <section id="steps">
       <ol>
@@ -95,6 +96,7 @@
         </li>
       </ol>
       <p class="foot">Nothing happened? Unzip the file, press Load unpacked on that page, and pick the folder.</p>
+      <p class="foot" id="remove">Want to delete it? On that same page, find TV stats and press Remove. That also deletes your saved stats, so you'd build your recap again.</p>
     </section>
   </section>
   <p class="foot"><a href="/tv/privacy.html">What it reads and where it stays</a> &nbsp; <a href="/">Back to varunraisinghal.com</a></p>
@@ -110,7 +112,7 @@
 
   function show() {
     const version = document.documentElement.dataset.tvStats;
-    const current = version && version.localeCompare("0.9.0", undefined, { numeric: true }) >= 0;
+    const current = version && version.localeCompare("0.9.1", undefined, { numeric: true }) >= 0;
     $("old").hidden = !version || !!current;
     const view = phone ? "phone" : current ? "ready" : STORE_URL ? "store" : "manual";
     for (const id of ["phone", "ready", "store", "manual"]) $(id).hidden = id !== view;
