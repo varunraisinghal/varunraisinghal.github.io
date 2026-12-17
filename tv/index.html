@@ -65,10 +65,10 @@
   </section>
 
   <section id="manual" hidden>
-    <p class="old" id="old" hidden>There's a new version. Do this once more and it takes the place of the old one. If Chrome complains, remove the old one first.</p>
+    <p class="old" id="old" hidden>There's a new version. Download it and do these three steps again. It takes the place of the old one. If Chrome complains, remove the old one first.</p>
     <p>What you watched, for how long, and when, from every app you use. Setup takes about a minute, once. Your passwords stay with each app.</p>
     <a class="btn" id="get" href="tv-stats.zip" download>Download</a>
-    <section id="steps" hidden>
+    <section id="steps">
       <ol>
         <li>
           <div class="pic first"><button class="copybox" id="copy"><code>chrome://extensions</code><b>Copy</b></button><span class="keys"><kbd class="mod">⌘</kbd><kbd>T</kbd> then <kbd class="mod">⌘</kbd><kbd>V</kbd></span></div>
@@ -112,7 +112,6 @@
 
   const copy = (text) => navigator.clipboard.writeText(text).then(() => true, () => false);
   $("get").onclick = async () => {
-    $("steps").hidden = false;
     // Already copied for them, and the button says so.
     if (await copy("chrome://extensions")) $("copy").lastElementChild.textContent = "Copied";
     $("steps").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
