@@ -114,7 +114,7 @@
 
   function show() {
     const version = document.documentElement.dataset.tvStats;
-    const current = version && version.localeCompare("0.9.9", undefined, { numeric: true }) >= 0;
+    const current = version && version.localeCompare("0.9.10", undefined, { numeric: true }) >= 0;
     $("old").hidden = !version || !!current;
     const view = phone ? "phone" : current ? "ready" : STORE_URL ? "store" : "manual";
     for (const id of ["phone", "ready", "store", "manual"]) $(id).hidden = id !== view;
