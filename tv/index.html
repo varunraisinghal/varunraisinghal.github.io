@@ -76,9 +76,9 @@
     <section id="steps">
       <ol>
         <li>
-          <div class="pic"><a class="btn" id="get" href="tv-wrapped-0.9.11.zip" download>Download</a></div>
+          <div class="pic"><a class="btn" id="get" href="tv-wrapped-0.9.12.zip" download>Download</a></div>
           <h2>Download the file</h2>
-          <p>It saves tv-wrapped-0.9.11.zip to your downloads, and copies the address you need for step 2. Leave the file zipped.</p>
+          <p>It saves tv-wrapped-0.9.12.zip to your downloads, and copies the address you need for step 2. Leave the file zipped.</p>
         </li>
         <li>
           <div class="pic first"><button class="copybox" id="copy"><code>chrome://extensions</code><b>Copy</b></button><span class="keys"><kbd class="mod">⌘</kbd><kbd>T</kbd> then <kbd class="mod">⌘</kbd><kbd>V</kbd></span></div>
@@ -92,9 +92,9 @@
           <p>The switch is in the top right corner of that page.</p>
         </li>
         <li>
-          <div class="pic"><span class="drop"></span><span class="file">tv-wrapped-0.9.11.zip</span></div>
+          <div class="pic"><span class="drop"></span><span class="file">tv-wrapped-0.9.12.zip</span></div>
           <h2>Drag the file onto that page</h2>
-          <p>Pull tv-wrapped-0.9.11.zip from your downloads (got a few? use the highest number) and drop it anywhere on the page. TV Wrapped opens by itself.</p>
+          <p>Pull tv-wrapped-0.9.12.zip from your downloads (got a few? use the highest number) and drop it anywhere on the page. TV Wrapped opens by itself.</p>
         </li>
       </ol>
       <p class="foot">Nothing happened? Unzip the file, press Load unpacked on that page, and pick the folder.</p>
@@ -118,7 +118,7 @@
 
   function show() {
     const version = document.documentElement.dataset.tvStats;
-    const current = version && version.localeCompare("0.9.11", undefined, { numeric: true }) >= 0;
+    const current = version && version.localeCompare("0.9.12", undefined, { numeric: true }) >= 0;
     $("old").hidden = !version || !!current;
     const view = phone || elsewhere ? "phone" : current ? "ready" : STORE_URL ? "store" : "manual";
     for (const id of ["phone", "ready", "store", "manual"]) $(id).hidden = id !== view;
