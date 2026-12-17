@@ -23,8 +23,12 @@
   .btn { display: inline-block; margin-top: 32px; padding: 20px 36px; border: 0; border-radius: 12px; background: #fafafa; color: #0a0a0b; font: inherit; font-size: 20px; font-weight: 700; text-decoration: none; cursor: pointer; }
   .btn:hover { background: #f5d90a; }
   :focus-visible { outline: 3px solid #22d3ee; outline-offset: 4px; }
-  #steps { margin-top: 64px; }
-  ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px 32px; }
+  #steps { margin-top: 48px; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 56px 40px; counter-reset: step; }
+  li { display: grid; grid-template-columns: 64px 1fr; align-content: start; counter-increment: step; }
+  li::before { content: counter(step); font: 400 84px/.8 'Instrument Serif', serif; color: #22d3ee; grid-row: 2 / span 2; }
+  li .pic { grid-column: 1 / -1; }
+  li .btn { margin: 0; }
   li p { font-size: 17px; }
   .pic { height: 168px; border-radius: 12px; background: #17171a; margin-bottom: 20px; position: relative; overflow: hidden; display: grid; place-items: center; }
   kbd { font: 600 17px/1 'Plus Jakarta Sans', sans-serif; background: #0a0a0b; border: 1px solid #52525b; border-bottom-width: 4px; border-radius: 8px; padding: 12px; }
@@ -65,25 +69,29 @@
   </section>
 
   <section id="manual" hidden>
-    <p class="old" id="old" hidden>There's a new version. Download it and do these three steps again. It takes the place of the old one. If Chrome complains, remove the old one first.</p>
+    <p class="old" id="old" hidden>There's a new version. Do these steps again. It takes the place of the old one. If Chrome complains, remove the old one first.</p>
     <p>What you watched, for how long, and when, from every app you use. Setup takes about a minute, once. Your passwords stay with each app.</p>
-    <a class="btn" id="get" href="tv-stats.zip" download>Download</a>
     <section id="steps">
       <ol>
         <li>
+          <div class="pic"><a class="btn" id="get" href="tv-stats.zip" download>Download</a></div>
+          <h2>Download the file</h2>
+          <p>Press the button. It saves tv-stats.zip to your downloads. Leave it zipped.</p>
+        </li>
+        <li>
           <div class="pic first"><button class="copybox" id="copy"><code>chrome://extensions</code><b>Copy</b></button><span class="keys"><kbd class="mod">⌘</kbd><kbd>T</kbd> then <kbd class="mod">⌘</kbd><kbd>V</kbd></span></div>
-          <h2>Copy, then paste in a new tab</h2>
+          <h2>Open Chrome's extensions page</h2>
           <p>Press Copy, open a new tab, paste it at the top and press Enter.</p>
         </li>
         <li>
           <div class="pic"><span class="switch">Developer mode <i></i></span></div>
-          <h2>Flip this switch</h2>
-          <p>It's in the top right corner of that page.</p>
+          <h2>Turn on Developer mode</h2>
+          <p>The switch is in the top right corner of that page.</p>
         </li>
         <li>
           <div class="pic"><span class="drop"></span><span class="file">tv-stats.zip</span></div>
-          <h2>Drag the file in</h2>
-          <p>Pull it from your downloads onto the page. TV stats opens by itself.</p>
+          <h2>Drag the file onto that page</h2>
+          <p>Pull tv-stats.zip from your downloads and drop it anywhere on the page. TV stats opens by itself.</p>
         </li>
       </ol>
       <p class="foot">Nothing happened? Unzip the file, press Load unpacked on that page, and pick the folder.</p>
@@ -114,7 +122,6 @@
   $("get").onclick = async () => {
     // Already copied for them, and the button says so.
     if (await copy("chrome://extensions")) $("copy").lastElementChild.textContent = "Copied";
-    $("steps").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
   };
   $("copy").onclick = async () => {
     const label = $("copy").lastElementChild;
