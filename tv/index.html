@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>TV stats</title>
+<title>TV Wrapped</title>
 <meta name="description" content="Your year in TV, from every app you watch on.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,16 +53,16 @@
 <body>
 <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <main>
-  <h1>Your year in TV</h1>
+  <h1>TV Wrapped</h1>
 
   <section id="phone" hidden>
-    <p>It needs Chrome on a computer. Send yourself this link and open it there.</p>
+    <p id="why">It needs Chrome on a computer. Send yourself this link and open it there.</p>
     <button class="btn" id="share">Send the link</button>
   </section>
 
   <section id="ready" hidden>
     <p>You're all set up.</p>
-    <button class="btn" id="open">Open my TV stats</button>
+    <button class="btn" id="open">Open TV Wrapped</button>
   </section>
 
   <section id="store" hidden>
@@ -76,9 +76,9 @@
     <section id="steps">
       <ol>
         <li>
-          <div class="pic"><a class="btn" id="get" href="tv-stats.zip" download>Download</a></div>
+          <div class="pic"><a class="btn" id="get" href="tv-wrapped-0.9.11.zip" download>Download</a></div>
           <h2>Download the file</h2>
-          <p>It saves tv-stats.zip to your downloads, and copies the address you need for step 2. Leave the file zipped.</p>
+          <p>It saves tv-wrapped-0.9.11.zip to your downloads, and copies the address you need for step 2. Leave the file zipped.</p>
         </li>
         <li>
           <div class="pic first"><button class="copybox" id="copy"><code>chrome://extensions</code><b>Copy</b></button><span class="keys"><kbd class="mod">⌘</kbd><kbd>T</kbd> then <kbd class="mod">⌘</kbd><kbd>V</kbd></span></div>
@@ -92,13 +92,13 @@
           <p>The switch is in the top right corner of that page.</p>
         </li>
         <li>
-          <div class="pic"><span class="drop"></span><span class="file">tv-stats.zip</span></div>
+          <div class="pic"><span class="drop"></span><span class="file">tv-wrapped-0.9.11.zip</span></div>
           <h2>Drag the file onto that page</h2>
-          <p>Pull tv-stats.zip from your downloads and drop it anywhere on the page. TV stats opens by itself.</p>
+          <p>Pull tv-wrapped-0.9.11.zip from your downloads (got a few? use the highest number) and drop it anywhere on the page. TV Wrapped opens by itself.</p>
         </li>
       </ol>
       <p class="foot">Nothing happened? Unzip the file, press Load unpacked on that page, and pick the folder.</p>
-      <p class="foot" id="remove">Want to delete it? On that same page, find TV stats and press Remove. That also deletes your saved stats, so you'd build your recap again.</p>
+      <p class="foot" id="remove">Want to delete it? On that same page, find TV Wrapped and press Remove. That also deletes your saved stats, so you'd build your recap again.</p>
     </section>
   </section>
   <p class="foot"><a href="/tv/privacy.html">What it reads and where it stays</a> &nbsp; <a href="/">Back to varunraisinghal.com</a></p>
@@ -112,11 +112,15 @@
   const phone = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   if (!/Mac/i.test(navigator.platform)) document.querySelectorAll(".mod").forEach((k) => { k.textContent = "Ctrl"; });
 
+  // Extensions don't work in Safari or Firefox, so a computer running those gets pointed to Chrome.
+  const elsewhere = !phone && !/Chrome\//.test(navigator.userAgent);
+  if (elsewhere) { $("why").textContent = "It only works in Chrome. Copy this link and open it there."; $("share").textContent = "Copy the link"; }
+
   function show() {
     const version = document.documentElement.dataset.tvStats;
-    const current = version && version.localeCompare("0.9.10", undefined, { numeric: true }) >= 0;
+    const current = version && version.localeCompare("0.9.11", undefined, { numeric: true }) >= 0;
     $("old").hidden = !version || !!current;
-    const view = phone ? "phone" : current ? "ready" : STORE_URL ? "store" : "manual";
+    const view = phone || elsewhere ? "phone" : current ? "ready" : STORE_URL ? "store" : "manual";
     for (const id of ["phone", "ready", "store", "manual"]) $(id).hidden = id !== view;
   }
   if (STORE_URL) $("storeLink").href = STORE_URL;
@@ -146,7 +150,7 @@
   };
   $("open").onclick = () => postMessage("tv-stats:open", location.origin);
   $("share").onclick = async (e) => {
-    if (navigator.share) { try { await navigator.share({ title: "TV stats", url: location.href }); } catch {} }
+    if (phone && navigator.share) { try { await navigator.share({ title: "TV Wrapped", url: location.href }); } catch {} }
     else e.target.textContent = (await copy(location.href)) ? "Link copied" : location.href;
   };
 </script>
