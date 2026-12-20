@@ -72,7 +72,7 @@ const THINGS = {
 };
 THINGS.cat = '<svg viewBox="0 0 250 120"><path class="tail" d="M214 92c22 2 30-8 26-22-3-10-14-10-14-2" fill="none" stroke="#e08a3c" stroke-width="13" stroke-linecap="round"/><path d="M40 112C30 70 74 34 130 34c58 0 96 30 94 78z" fill="#e89a4c"/><path d="M128 34c4 12 4 22 0 32M152 37c6 11 7 20 5 30M176 45c7 9 10 18 10 27" fill="none" stroke="#c9702a" stroke-width="7" stroke-linecap="round"/><path d="M16 60l4-30 20 14h24l20-14 4 30c6 34-10 52-36 52S10 94 16 60z" fill="#e89a4c"/><path d="M44 44v12M56 44v12" stroke="#c9702a" stroke-width="6" stroke-linecap="round"/><path class="shuteye" d="M26 76c4 5 11 5 15 0M62 76c4 5 11 5 15 0" fill="none" stroke="#3a1a12" stroke-width="4" stroke-linecap="round"/><g class="open" fill="#3a1a12"><circle cx="33" cy="76" r="6.5"/><circle cx="70" cy="76" r="6.5"/><g fill="#fff"><circle cx="35" cy="73.500" r="2.200"/><circle cx="72" cy="73.500" r="2.200"/></g></g><path d="M47 84h9l-4 5z" fill="#c2475a"/><path d="M36 92c-6 0-8 8-2 12h34c6-4 4-12-2-12-5 0-8 3-14 3s-11-3-16-3z" fill="#fbe9d3"/></svg><b class="z">z</b><b class="z">z</b>';
 const SIZE = { cat: 0.36, plant: 0.74, mug: 0.4, candles: 0.8, gem: 0.34 };
-/** Things share the last row with the tapes. If only one or none would fit, they get a row to themselves. */
+/** Things fill whatever is left of the last row of tapes. They never add a shelf of their own. */
 function tidy(box, extra) {
   box.append(...extra);
   const fit = () => {
@@ -80,7 +80,7 @@ function tidy(box, extra) {
     for (const t of extra) t.hidden = false;
     if (!last || !box.clientWidth) return;
     const here = extra.filter((t) => t.offsetTop === last.offsetTop);
-    if (here.length > 1) for (const t of extra) t.hidden = !here.includes(t);
+    for (const t of extra) t.hidden = !here.includes(t);
   };
   new ResizeObserver(fit).observe(box);
 }
