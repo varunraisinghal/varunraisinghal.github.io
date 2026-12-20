@@ -6,52 +6,33 @@
 <meta name="robots" content="noindex">
 <title>TV Wrapped</title>
 <meta name="description" content="Your year in TV, from every app you watch on.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+
 <style>
-  :root { color-scheme: dark; }
-  * { box-sizing: border-box; }
-  [hidden] { display: none !important; }
-  body { margin: 0; background: #0a0a0b; color: #fafafa; font: 18px/1.5 'Plus Jakarta Sans', system-ui, sans-serif; }
-  .bars { display: grid; grid-template-columns: repeat(7, 1fr); height: 30vh; min-height: 160px; }
-  .bars i:nth-child(1) { background: #fafafa; } .bars i:nth-child(2) { background: #f5d90a; } .bars i:nth-child(3) { background: #22d3ee; } .bars i:nth-child(4) { background: #46d369; } .bars i:nth-child(5) { background: #e65fd6; } .bars i:nth-child(6) { background: #ff5a3c; } .bars i:nth-child(7) { background: #5b7cff; }
-  main { max-width: 1080px; margin: 0 auto; padding: 40px 24px 96px; }
-  h1 { font: 400 clamp(52px, 10vw, 120px)/.95 'Instrument Serif', serif; letter-spacing: -.025em; margin: 0 0 20px; text-wrap: balance; }
-  h2 { font: 400 34px/1.1 'Instrument Serif', serif; margin: 0 0 8px; }
-  p { margin: 0; color: #b4b4bd; max-width: 46ch; }
-  .btn { display: inline-block; margin-top: 32px; padding: 20px 36px; border: 0; border-radius: 12px; background: #fafafa; color: #0a0a0b; font: inherit; font-size: 20px; font-weight: 700; text-decoration: none; cursor: pointer; }
-  .btn:hover { background: #f5d90a; }
-  :focus-visible { outline: 3px solid #22d3ee; outline-offset: 4px; }
-  #steps { margin-top: 48px; }
-  ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 56px 40px; counter-reset: step; }
-  li { display: grid; grid-template-columns: 64px 1fr; align-content: start; counter-increment: step; }
-  li::before { content: counter(step); font: 400 84px/.8 'Instrument Serif', serif; color: #22d3ee; grid-row: 2 / span 2; }
-  li .pic { grid-column: 1 / -1; }
-  li .btn { margin: 0; }
-  #copied b { color: #22d3ee; }
-  li p { font-size: 17px; }
-  .pic { height: 168px; border-radius: 12px; background: #17171a; margin-bottom: 20px; position: relative; overflow: hidden; display: grid; place-items: center; }
-  kbd { font: 600 17px/1 'Plus Jakarta Sans', sans-serif; background: #0a0a0b; border: 1px solid #52525b; border-bottom-width: 4px; border-radius: 8px; padding: 12px; }
-  .keys { display: flex; align-items: center; gap: 7px; color: #b4b4bd; font-size: 15px; }
-  .switch { display: flex; align-items: center; gap: 16px; font-weight: 500; }
-  .switch i { width: 64px; height: 36px; border-radius: 99px; background: #22d3ee; position: relative; }
-  .switch i::after { content: ""; position: absolute; width: 28px; height: 28px; border-radius: 50%; background: #0a0a0b; right: 4px; top: 4px; }
-  .drop { position: absolute; inset: 20px; border: 2px dashed #52525b; border-radius: 10px; }
-  .file { background: #f5d90a; color: #0a0a0b; font-weight: 700; padding: 14px 20px; border-radius: 8px; transform: rotate(-4deg); z-index: 1; }
-  .first { align-content: center; gap: 18px; }
-  .copybox { display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 16px; background: #0a0a0b; border: 1px solid #52525b; border-radius: 10px; color: #fafafa; font: inherit; cursor: pointer; }
-  .copybox code { font: 500 16px/1 'Plus Jakarta Sans', sans-serif; user-select: text; }
-  .copybox b { background: #22d3ee; color: #0a0a0b; padding: 12px 18px; border-radius: 6px; font-size: 16px; line-height: 1; }
-  .copybox:hover b { background: #f5d90a; }
-  .foot { margin-top: 56px; font-size: 16px; max-width: 60ch; }
-  .foot + .foot { margin-top: 16px; }
-  .foot a { color: inherit; }
-  .old { color: #fafafa; border-left: 4px solid #f5d90a; padding-left: 16px; margin-bottom: 24px; }
+  @font-face { font-family: Title; src: url(fonts/title.woff2); font-display: swap; } @font-face { font-family: Hand; src: url(fonts/hand.woff2); size-adjust: 112%; font-display: swap; } @font-face { font-family: Print; src: url(fonts/print.woff2); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+  :root { color-scheme: light; --wall: #eebfc4; --ink: #2c0f1a; --paper: #fff9f0; --black: #24141c; --pop: #d6457a; --pen: #125f5a; }
+  * { box-sizing: border-box; } [hidden] { display: none !important; }
+  body { margin: 0; background: var(--wall); color: var(--ink); font: 18px/1.5 Print, system-ui, sans-serif; overflow-x: hidden; }
+  .shelf { --t: clamp(170px, 24vw, 270px); display: flex; align-items: flex-end; gap: 2px; padding: 44px 24px 0; border-bottom: 20px solid #965440; box-shadow: 0 -5px 0 -0px #b87355 inset, 0 12px 0 #d9a5ac; overflow: hidden; }
+  .shelf i { flex: none; width: calc(var(--t) / 5.9); height: var(--t); background: var(--black); border-radius: 3px 3px 0 0; padding: calc(var(--t) * .08) calc(var(--t) * .02); margin-bottom: 5px; } .shelf i.s { width: calc(var(--t) / 8.4); }
+  .shelf b { display: block; height: 100%; background: linear-gradient(var(--c) 0 13%, var(--paper) 13%); writing-mode: vertical-rl; padding-top: calc(var(--t) * .15); font: 400 calc(var(--t) * .105)/calc(var(--t) * .12) Hand, cursive; white-space: nowrap; overflow: hidden; } .shelf i.s b { font-size: calc(var(--t) * .08); line-height: calc(var(--t) * .075); }
+  .shelf svg { flex: none; height: calc(var(--t) * .4); margin: 0 18px 5px; }
+  main { max-width: 1080px; margin: 0 auto; padding: 56px 24px 96px; }
+  h1 { font: 400 clamp(50px, 9vw, 104px)/1 Title, serif; margin: 0 0 18px; text-wrap: balance; } h2 { font: 400 28px/1.15 Title, serif; margin: 0 0 8px; }
+  p { margin: 0; max-width: 48ch; }
+  .btn { display: inline-block; margin-top: 28px; padding: 19px 34px; border: 0; border-radius: 4px; background: var(--ink); color: #fff; font: 700 20px/1.3 Print, sans-serif; text-decoration: none; cursor: pointer; } .btn:hover { background: #4b2434; }
+  :focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; }
+  #steps { margin-top: 52px; } ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 52px 40px; counter-reset: step; }
+  li { display: grid; grid-template-columns: 60px 1fr; align-content: start; counter-increment: step; } li::before { content: counter(step); font: 400 64px/.9 Title, serif; color: var(--pop); grid-row: 2 / span 2; } li .pic { grid-column: 1 / -1; } li .btn { margin: 0; } li p { font-size: 17px; } #copied b { color: var(--pen); }
+  .pic { height: 178px; margin-bottom: 18px; position: relative; overflow: hidden; display: grid; place-items: center; background: linear-gradient(var(--c) 0 18px, var(--paper) 18px 24px, var(--c) 24px 29px, var(--paper) 29px); padding-top: 29px; } li:nth-child(1) .pic { --c: #d6457a; } li:nth-child(2) .pic { --c: #1c7c78; } li:nth-child(3) .pic { --c: #8c1f38; } li:nth-child(4) .pic { --c: #2f6db3; }
+  kbd { font: 600 17px/1 Print, sans-serif; background: #fff; border: 2px solid var(--ink); border-bottom-width: 5px; border-radius: 6px; padding: 10px 12px; } .keys { display: flex; align-items: center; gap: 7px; font-size: 16px; }
+  .switch { display: flex; align-items: center; gap: 16px; font-weight: 700; font-size: 20px; } .switch i { width: 64px; height: 36px; border-radius: 99px; background: var(--pen); position: relative; } .switch i::after { content: ""; position: absolute; width: 28px; height: 28px; border-radius: 50%; background: #fff; right: 4px; top: 4px; }
+  .drop { position: absolute; inset: 44px 18px 18px; border: 3px dashed #c99aa2; border-radius: 6px; } .file { background: var(--black); padding: 8px; border-radius: 3px; transform: rotate(-4deg); z-index: 1; } .file span { display: block; background: linear-gradient(90deg, #2f6db3 0 12px, var(--paper) 12px); font: 26px/1 Hand, cursive; padding: 11px 18px 8px 26px; }
+  .first { align-content: center; gap: 14px; } .copybox { display: flex; align-items: center; gap: 14px; padding: 5px 5px 5px 16px; background: #fff; border: 2px solid var(--ink); border-radius: 4px; color: var(--ink); font: inherit; cursor: pointer; } .copybox code { font: 600 17px/1 Print, sans-serif; user-select: text; } .copybox b { background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 2px; font-size: 16px; line-height: 1; } .copybox:hover b { background: #4b2434; }
+  .foot { margin-top: 52px; font-size: 16px; max-width: 62ch; } .foot + .foot { margin-top: 14px; } .foot a { color: inherit; text-underline-offset: 3px; display: inline-block; padding: 6px 0; } .old { background: var(--paper); padding: 14px 18px; margin-bottom: 24px; max-width: 62ch; }
 </style>
 </head>
 <body>
-<div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="shelf" aria-hidden="true"><i class=""><b style="--c:#d6457a">comfort show</b></i><i class=""><b style="--c:#d6457a">comfort show 2</b></i><i class=""><b style="--c:#d6457a">comfort show 3</b></i><i class=""><b style="--c:#1c7c78">just one more</b></i><i class=""><b style="--c:#1c7c78">just one more</b></i><i class="s"><b style="--c:#8c1f38">the sad one</b></i><i class="s"><b style="--c:#e3a21a">date night</b></i><i class=""><b style="--c:#2f6db3">with mom</b></i><i class="s"><b style="--c:#6d2f5f">too scary</b></i><i class=""><b style="--c:#e2574c">reality, sorry</b></i><i class="s"><b style="--c:#3d8b5f">rainy Sunday</b></i><svg viewBox="0 0 250 120"><path class="tail" d="M214 92c22 2 30-8 26-22-3-10-14-10-14-2" fill="none" stroke="#e08a3c" stroke-width="13" stroke-linecap="round"/><path d="M40 112C30 70 74 34 130 34c58 0 96 30 94 78z" fill="#e89a4c"/><path d="M128 34c4 12 4 22 0 32M152 37c6 11 7 20 5 30M176 45c7 9 10 18 10 27" fill="none" stroke="#c9702a" stroke-width="7" stroke-linecap="round"/><path d="M16 60l4-30 20 14h24l20-14 4 30c6 34-10 52-36 52S10 94 16 60z" fill="#e89a4c"/><path d="M44 44v12M56 44v12" stroke="#c9702a" stroke-width="6" stroke-linecap="round"/><path class="shuteye" d="M26 76c4 5 11 5 15 0M62 76c4 5 11 5 15 0" fill="none" stroke="#3a1a12" stroke-width="4" stroke-linecap="round"/><path d="M47 84h9l-4 5z" fill="#c2475a"/><path d="M36 92c-6 0-8 8-2 12h34c6-4 4-12-2-12-5 0-8 3-14 3s-11-3-16-3z" fill="#fbe9d3"/></svg><i class="s"><b style="--c:#7d5fc0">fell asleep</b></i><i class="s"><b style="--c:#7d5fc0">fell asleep 2</b></i><i class=""><b style="--c:#1c7c78">season finale</b></i><i class="s"><b style="--c:#e3a21a">one episode</b></i><i class=""><b style="--c:#d6457a">rewatch</b></i><i class=""><b style="--c:#d6457a">rewatch again</b></i><i class=""><b style="--c:#8c1f38">the holidays</b></i><i class=""><b style="--c:#1c7c78">just one more</b></i><i class=""><b style="--c:#1c7c78">just one more</b></i><i class="s"><b style="--c:#8c1f38">the sad one</b></i><i class="s"><b style="--c:#e3a21a">date night</b></i><i class=""><b style="--c:#2f6db3">with mom</b></i><i class="s"><b style="--c:#6d2f5f">too scary</b></i><i class=""><b style="--c:#e2574c">reality, sorry</b></i><i class="s"><b style="--c:#3d8b5f">rainy Sunday</b></i></div>
 <main>
   <h1>TV Wrapped</h1>
 
@@ -63,22 +44,23 @@
   <section id="ready" hidden>
     <p>You're all set up.</p>
     <button class="btn" id="open">Open TV Wrapped</button>
+    <p class="foot">You can also open it from the puzzle piece at the top right of Chrome.</p>
   </section>
 
   <section id="store" hidden>
-    <p>What you watched, for how long, and when, from every app you use. Your passwords stay with each app.</p>
+    <p>Your year in TV, from every app you watch on, as a shelf of home tapes. Your passwords stay with each app.</p>
     <a class="btn" id="storeLink">Add to Chrome</a>
   </section>
 
   <section id="manual" hidden>
     <p class="old" id="old" hidden><b>There's a new version.</b> Do these steps again. You don't need to delete the old one, the new one takes its place and keeps your stats.</p>
-    <p>What you watched, for how long, and when, from every app you use. Setup takes about a minute, once. Your passwords stay with each app.</p>
+    <p>Your year in TV, from every app you watch on, as a shelf of home tapes. Setup takes about a minute, once. Your passwords stay with each app.</p>
     <section id="steps">
       <ol>
         <li>
-          <div class="pic"><a class="btn" id="get" href="tv-wrapped-0.9.12.zip" download>Download</a></div>
+          <div class="pic"><a class="btn" id="get" href="tv-wrapped-1.1.3.zip" download>Download</a></div>
           <h2>Download the file</h2>
-          <p>It saves tv-wrapped-0.9.12.zip to your downloads, and copies the address you need for step 2. Leave the file zipped.</p>
+          <p>It saves tv-wrapped-1.1.3.zip to your downloads, and copies the address you need for step 2. Leave the file zipped.</p>
         </li>
         <li>
           <div class="pic first"><button class="copybox" id="copy"><code>chrome://extensions</code><b>Copy</b></button><span class="keys"><kbd class="mod">⌘</kbd><kbd>T</kbd> then <kbd class="mod">⌘</kbd><kbd>V</kbd></span></div>
@@ -92,13 +74,13 @@
           <p>The switch is in the top right corner of that page.</p>
         </li>
         <li>
-          <div class="pic"><span class="drop"></span><span class="file">tv-wrapped-0.9.12.zip</span></div>
+          <div class="pic"><span class="drop"></span><span class="file"><span>tv-wrapped-1.1.3.zip</span></span></div>
           <h2>Drag the file onto that page</h2>
-          <p>Pull tv-wrapped-0.9.12.zip from your downloads (got a few? use the highest number) and drop it anywhere on the page. TV Wrapped opens by itself.</p>
+          <p>Pull tv-wrapped-1.1.3.zip from your downloads (got a few? use the highest number) and drop it anywhere on the page. TV Wrapped opens by itself.</p>
         </li>
       </ol>
       <p class="foot">Nothing happened? Unzip the file, press Load unpacked on that page, and pick the folder.</p>
-      <p class="foot" id="remove">Want to delete it? On that same page, find TV Wrapped and press Remove. That also deletes your saved stats, so you'd build your recap again.</p>
+      <p class="foot" id="remove">Want to delete it? On that same page, find TV Wrapped and press Remove. That also deletes your saved stats, so you'd have to record again.</p>
     </section>
   </section>
   <p class="foot"><a href="/tv/privacy.html">What it reads and where it stays</a> &nbsp; <a href="/">Back to varunraisinghal.com</a></p>
@@ -118,13 +100,27 @@
 
   function show() {
     const version = document.documentElement.dataset.tvStats;
-    const current = version && version.localeCompare("0.9.12", undefined, { numeric: true }) >= 0;
+    const current = version && version.localeCompare("1.1.3", undefined, { numeric: true }) >= 0;
     $("old").hidden = !version || !!current;
     const view = phone || elsewhere ? "phone" : current ? "ready" : STORE_URL ? "store" : "manual";
     for (const id of ["phone", "ready", "store", "manual"]) $(id).hidden = id !== view;
   }
   if (STORE_URL) $("storeLink").href = STORE_URL;
   show();
+
+  // A tab that was open while TV Wrapped got added, updated or removed catches up by itself when you come back to it.
+  const here = async () => { try { return (await (await fetch("chrome-extension://ejagdnjhplgihdlmohcmpjialenelaak/here.json", { cache: "no-store" })).json()).version; } catch { return null; } };
+  const check = async () => {
+    if (phone || elsewhere) return true;
+    const now = await here(), told = document.documentElement.dataset.tvStats || null;
+    // Older versions don't answer, so only a change counts, and only once per answer.
+    const same = now === told || (!now && told && told.localeCompare("1.1.3", undefined, { numeric: true }) < 0);
+    if (!same && sessionStorage.getItem("tv-seen") !== String(now)) { sessionStorage.setItem("tv-seen", String(now)); location.reload(); return false; }
+    if (same) sessionStorage.removeItem("tv-seen");
+    return same;
+  };
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+  addEventListener("focus", check);
 
   // The older way works in a few places where the newer one is blocked.
   const oldCopy = (text) => {
@@ -148,7 +144,7 @@
     getSelection().selectAllChildren($("copy").firstElementChild);
     label.textContent = "Press copy";
   };
-  $("open").onclick = () => postMessage("tv-stats:open", location.origin);
+  $("open").onclick = async () => { if (await check()) postMessage("tv-stats:open", location.origin); };
   $("share").onclick = async (e) => {
     if (phone && navigator.share) { try { await navigator.share({ title: "TV Wrapped", url: location.href }); } catch {} }
     else e.target.textContent = (await copy(location.href)) ? "Link copied" : location.href;
