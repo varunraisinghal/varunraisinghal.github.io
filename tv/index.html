@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#965440">
 <meta name="robots" content="noindex">
 <title>TV Wrapped</title>
 <meta name="description" content="Your year in TV, from every app you watch on.">
@@ -11,8 +12,9 @@
   @font-face { font-family: Title; src: url(fonts/title.woff2); font-display: swap; } @font-face { font-family: Hand; src: url(fonts/hand.woff2); size-adjust: 112%; font-display: swap; } @font-face { font-family: Print; src: url(fonts/print.woff2); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
   :root { color-scheme: light; --wall: #eebfc4; --ink: #2c0f1a; --paper: #fff9f0; --black: #24141c; --pop: #d6457a; --pen: #125f5a; }
   * { box-sizing: border-box; } [hidden] { display: none !important; }
-  body { margin: 0; background: var(--wall); color: var(--ink); font: 18px/1.5 Print, system-ui, sans-serif; overflow-x: hidden; }
-  .shelf { --t: clamp(170px, 24vw, 270px); display: flex; align-items: flex-end; padding: 26px 0 0; border-top: 18px solid #965440; border-bottom: 20px solid #965440; box-shadow: 0 -5px 0 -0px #b87355 inset, 0 12px 0 #d9a5ac; overflow: hidden; }
+  html { background: #965440; overscroll-behavior-y: none; }
+  body { min-height: 100vh; margin: 0; background: var(--wall); color: var(--ink); font: 18px/1.5 Print, system-ui, sans-serif; overflow-x: hidden; }
+  .shelf { --t: clamp(170px, 24vw, 270px); display: flex; align-items: flex-end; padding: 7px 0 0; border-top: 20px solid #965440; border-bottom: 20px solid #965440; box-shadow: 0 -5px 0 -0px #b87355 inset, 0 12px 0 #d9a5ac; overflow: hidden; }
   .shelf i { flex: none; width: calc(var(--t) / 5.9); height: var(--t); background: var(--black); border-radius: 3px 3px 0 0; padding: calc(var(--t) * .08) calc(var(--t) * .02); margin-bottom: 5px; } .shelf i.s { width: calc(var(--t) / 8.4); }
   .shelf b { display: block; height: 100%; background: linear-gradient(var(--c) 0 13%, var(--paper) 13%); writing-mode: vertical-rl; padding-top: calc(var(--t) * .15); font: 400 calc(var(--t) * .105)/calc(var(--t) * .12) Hand, cursive; white-space: nowrap; overflow: hidden; } .shelf i.s b { font-size: calc(var(--t) * .08); line-height: calc(var(--t) * .075); }
   .shelf svg { flex: none; height: calc(var(--t) * .4); margin: 0 18px 5px; }
@@ -95,7 +97,7 @@
 <script>
   // Browsers keep a copy of this page for a while. If a newer one is up, get it, once.
   (async () => {
-    const BUILD = "20261219201426";
+    const BUILD = "20261219201649";
     try {
       const up = (await (await fetch("build.txt?" + Date.now(), { cache: "no-store" })).text()).trim();
       if (!/^\d{14}$/.test(up) || up <= BUILD || sessionStorage.getItem("tv-build") === up) return;
