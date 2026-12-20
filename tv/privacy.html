@@ -5,12 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TV Wrapped privacy</title>
 <style>
-  :root { color-scheme: dark; }
-  body { margin: 0; background: #0a0a0b; color: #fafafa; font: 18px/1.6 system-ui, sans-serif; }
-  main { max-width: 620px; margin: 0 auto; padding: 72px 24px; }
-  h1, h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; line-height: 1.1; }
-  h1 { font-size: 52px; margin: 0 0 24px; } h2 { font-size: 28px; margin: 40px 0 8px; }
-  p { margin: 0 0 12px; color: #c4c4cc; } a { color: inherit; }
+  @font-face { font-family: Title; src: url(fonts/title.woff2); } @font-face { font-family: Print; src: url(fonts/print.woff2); font-weight: 100 900; font-stretch: 62% 125%; }
+  body { margin: 0; background: #eebfc4; color: #2c0f1a; font: 18px/1.6 Print, system-ui, sans-serif; } main { max-width: 640px; margin: 0 auto; padding: 64px 24px; }
+  h1, h2 { font-family: Title, serif; font-weight: 400; line-height: 1.1; } h1 { font-size: clamp(36px, 7vw, 50px); margin: 0 0 24px; } h2 { font-size: 26px; margin: 38px 0 8px; } p { margin: 0 0 12px; } a { color: inherit; }
 </style>
 </head>
 <body>
@@ -25,7 +22,7 @@
   <h2>Passwords</h2>
   <p>You sign in on each service's own page. TV Wrapped doesn't read or save passwords. While it reads a service, it reuses that page's own sign-in to ask the same service for your history. That is never saved or sent anywhere else.</p>
   <h2>When it runs</h2>
-  <p>Only while you're building a recap. It doesn't track what you watch afterwards.</p>
+  <p>Only while you're recording. It doesn't track what you watch afterwards.</p>
   <h2>The troubleshooting report</h2>
   <p>It's a file you save yourself. It has counts, dates of the first and last thing watched, page addresses and field names. It doesn't have titles or names. It goes nowhere unless you send it to someone.</p>
   <h2>Deleting it</h2>
