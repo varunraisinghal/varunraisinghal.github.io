@@ -65,9 +65,9 @@
     <section id="steps">
       <ol>
         <li>
-          <div class="pic"><a class="btn" id="get" href="tv-wrapped-1.1.5.zip" download>Download</a></div>
+          <div class="pic"><a class="btn" id="get" href="tv-wrapped-1.1.6.zip" download>Download</a></div>
           <h2>Download the file</h2>
-          <p>It saves tv-wrapped-1.1.5.zip to your downloads, and copies the address you need for step 2. Leave the file zipped.</p>
+          <p>It saves tv-wrapped-1.1.6.zip to your downloads, and copies the address you need for step 2. Leave the file zipped.</p>
         </li>
         <li>
           <div class="pic first"><button class="copybox" id="copy"><code>chrome://extensions</code><b>Copy</b></button><span class="keys"><kbd class="mod">⌘</kbd><kbd>T</kbd> then <kbd class="mod">⌘</kbd><kbd>V</kbd></span></div>
@@ -81,9 +81,9 @@
           <p>The switch is in the top right corner of that page.</p>
         </li>
         <li>
-          <div class="pic"><span class="drop"></span><span class="file"><span>tv-wrapped-1.1.5.zip</span></span></div>
+          <div class="pic"><span class="drop"></span><span class="file"><span>tv-wrapped-1.1.6.zip</span></span></div>
           <h2>Drag the file onto that page</h2>
-          <p>Pull tv-wrapped-1.1.5.zip from your downloads (got a few? use the highest number) and drop it anywhere on the page. TV Wrapped opens by itself.</p>
+          <p>Pull tv-wrapped-1.1.6.zip from your downloads (got a few? use the highest number) and drop it anywhere on the page. TV Wrapped opens by itself.</p>
         </li>
       </ol>
       <div class="help">
@@ -97,7 +97,7 @@
 <script>
   // Browsers keep a copy of this page for a while. If a newer one is up, get it, once.
   (async () => {
-    const BUILD = "20261220044216";
+    const BUILD = "20261220053112";
     try {
       const up = (await (await fetch("build.txt?" + Date.now(), { cache: "no-store" })).text()).trim();
       if (!/^\d{14}$/.test(up) || up <= BUILD || sessionStorage.getItem("tv-build") === up) return;
@@ -121,7 +121,7 @@
 
   function show() {
     const version = document.documentElement.dataset.tvStats;
-    const current = version && version.localeCompare("1.1.5", undefined, { numeric: true }) >= 0;
+    const current = version && version.localeCompare("1.1.6", undefined, { numeric: true }) >= 0;
     $("old").hidden = !version || !!current;
     $("intro").hidden = !$("old").hidden;
     const view = phone || elsewhere ? "phone" : current ? "ready" : STORE_URL ? "store" : "manual";
