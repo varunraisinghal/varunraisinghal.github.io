@@ -103,6 +103,10 @@
         }
         .nav-links .nav-cta:hover { color: var(--bg); background: #5ee3f5; }
 
+        .nav-links .nav-movies { display: inline-flex; align-items: center; gap: 7px; color: var(--text); border: 1px solid var(--border-strong); padding: 7px 13px; margin-left: 4px; }
+        .nav-links .nav-movies svg { color: #ef3640; flex-shrink: 0; }
+        .nav-links .nav-movies:hover { border-color: #ef3640; background: rgba(239, 54, 64, 0.12); }
+
         /* ---------- hero ---------- */
         .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 120px 0 72px; }
         .eyebrow {
@@ -355,6 +359,10 @@
             .stats { margin-bottom: 88px; }
         }
         @media (max-width: 420px) {
+            .nav-inner { padding-left: 16px; padding-right: 16px; gap: 8px; }
+            .nav-links { gap: 0; }
+            .nav-links a { padding: 8px 9px; font-size: 0.82rem; white-space: nowrap; }
+            .nav-links .nav-movies { padding: 7px 10px; gap: 5px; margin-left: 0; }
             .stats { grid-template-columns: 1fr; }
             .stat { border-right: none !important; border-bottom: 1px solid var(--border); }
             .stat:last-child { border-bottom: none; }
@@ -381,6 +389,7 @@
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#education">Education</a></li>
                 <li class="keep"><a href="/tv/">TV Wrapped</a></li>
+                <li class="keep"><a href="/movies/" class="nav-movies"><svg width="9" height="11" viewBox="0 0 9 11" fill="currentColor" aria-hidden="true"><path d="M0 0v11l9-5.5z"/></svg>Movies</a></li>
                 <li class="keep"><a href="VarunSinghalResume.pdf" class="nav-cta" download>Résumé</a></li>
             </ul>
         </div>

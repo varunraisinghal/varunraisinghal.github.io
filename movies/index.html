@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Movies | Varun Singhal</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0809">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0809'/%3E%3Cpath d='M23 16l26 16-26 16z' fill='%23e8202a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0809;--panel:rgba(14,10,11,.86);--field:#241c1e;--line:#43373a;--text:#fff;--muted:#c4b9bb;
+  --red:#d81f29;--red-hi:#ef3640;--err:#ff8c86}
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--text);line-height:1.5;min-height:100vh;min-height:100dvh;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:6px}
+
+/* poster wall */
+.wall{position:fixed;inset:0;overflow:hidden;z-index:0;background:var(--bg)}
+.rows{position:absolute;left:50%;top:50%;width:max(150vw,1500px);transform:translate(-50%,-50%) rotate(-11deg);
+  transition:transform 1.5s cubic-bezier(.2,.7,.1,1),opacity 1.2s;opacity:.95}
+.row{display:flex;gap:14px;margin-bottom:14px;width:max-content;animation:drift 110s linear infinite}
+.row:nth-child(even){animation-direction:reverse;animation-duration:140s}
+.row img{width:176px;height:264px;border-radius:8px;display:block}
+@keyframes drift{to{transform:translateX(-50%)}}
+.shade{position:absolute;inset:0;background:radial-gradient(ellipse 75% 65% at 50% 50%,rgba(11,8,9,.66),rgba(11,8,9,.5) 60%,rgba(11,8,9,.88)),
+  linear-gradient(180deg,rgba(11,8,9,.9),transparent 24%,transparent 70%,rgba(11,8,9,.95));transition:background 1s}
+.open .rows{transform:translate(-50%,-50%) rotate(-11deg) scale(1.35);opacity:.42}
+
+header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:max(18px,env(safe-area-inset-top)) clamp(18px,4vw,52px) 18px}
+.brand{font-family:'Anton',Impact,sans-serif;font-size:1.65rem;line-height:1;letter-spacing:.01em;color:var(--red-hi);text-decoration:none}
+.quiet{font-size:.9rem;font-weight:600;color:var(--text);text-decoration:none;padding:11px 14px;border-radius:6px}
+.quiet:hover{background:rgba(255,255,255,.1)}
+
+main{position:relative;z-index:2}
+.gate{min-height:calc(100vh - 150px);min-height:calc(100dvh - 150px);display:grid;place-items:center;padding:12px 18px 40px}
+.card{width:100%;max-width:430px;background:var(--panel);border-radius:10px;padding:clamp(28px,7vw,54px) clamp(22px,6vw,50px)}
+.card h1{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:2.7rem;line-height:1.08}
+.card>p{color:var(--muted);margin:8px 0 26px}
+label.f{display:block;font-size:.88rem;font-weight:600;color:var(--muted);margin-bottom:7px}
+.in{width:100%;height:54px;background:var(--field);border:1px solid var(--line);border-radius:6px;padding:0 16px;font-size:1rem}
+.in:focus{outline:2px solid #fff;outline-offset:0}
+.pwbox{position:relative}.pwbox .in{padding-right:76px}
+.pwbox button{position:absolute;right:4px;top:4px;height:46px;padding:0 13px;font-size:.88rem;font-weight:600;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:6px;
+  font-weight:700;font-size:1rem;text-decoration:none;transition:background .15s,transform .15s}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.red{background:var(--red);color:#fff}.red:hover{background:var(--red-hi)}
+.grey{background:rgba(126,110,114,.5);color:#fff}.grey:hover{background:rgba(126,110,114,.75)}
+.full{width:100%}
+.err{color:var(--err);font-size:.92rem;min-height:1.5em;margin:8px 0}
+.check{display:flex;align-items:center;gap:11px;padding:14px 0 0;color:var(--muted);font-size:.94rem;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--red)}
+
+.home{padding:clamp(28px,9vh,110px) clamp(18px,4vw,52px) 70px;max-width:1240px}
+.home h1{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(4rem,14vw,9.5rem);line-height:1.02;letter-spacing:-.005em}
+.lede{font-size:clamp(1rem,1.6vw,1.2rem);max-width:36em;color:#eee5e6;margin:14px 0 26px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.play{background:#fff;color:#0b0809;min-width:170px;font-size:1.12rem;min-height:56px}
+.play:hover{background:#ddd3d5}
+.creds{margin-top:clamp(34px,7vh,64px);max-width:680px;background:var(--panel);border-radius:10px;overflow:hidden}
+.cred{display:grid;grid-template-columns:104px 1fr auto;align-items:center;gap:6px 14px;padding:13px 14px 13px 22px;border-top:1px solid rgba(255,255,255,.09)}
+.cred:first-child{border-top:0}
+.cred dt{color:var(--muted);font-size:.92rem}
+.cred dd{font-size:1.12rem;font-weight:600;overflow-wrap:anywhere;min-width:0}
+.cred .tools{display:flex;gap:6px}
+.mini{min-height:44px;min-width:62px;padding:0 13px;border-radius:6px;background:rgba(255,255,255,.1);font-weight:600;font-size:.9rem}
+.mini:hover{background:rgba(255,255,255,.2)}
+.pending{margin-top:18px;max-width:680px;background:#4a1216;border-radius:10px;padding:14px 14px 14px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:.95rem}
+@media(max-width:560px){
+  .cred{grid-template-columns:1fr auto;padding-left:18px}.cred dt{grid-column:1/-1;margin-bottom:-6px}
+  .acts .btn{flex:1 1 100%}.home{padding-top:12vh}
+  .row img{width:128px;height:192px}
+}
+
+dialog{margin:auto;width:min(480px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;background:#181213;color:#fff;border:1px solid #362b2e;border-radius:12px;padding:28px 24px}
+dialog::backdrop{background:rgba(5,3,4,.8)}
+dialog h2{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:1.9rem;line-height:1.15;margin-bottom:6px}
+dialog p{color:var(--muted);font-size:.95rem}
+.fld{margin-top:16px}
+.hint{font-size:.86rem;margin-top:7px}
+.dacts{display:flex;gap:10px;margin-top:22px}.dacts .btn{flex:1;padding:0 12px;text-align:center}#pub .dacts{flex-direction:column-reverse}#pub .dacts .btn{flex:none}
+dialog ol{margin:16px 0 0 1.2em;display:grid;gap:9px;color:#eee5e6}
+.toast{position:fixed;z-index:20;left:50%;bottom:max(26px,env(safe-area-inset-bottom));transform:translate(-50%,24px);opacity:0;pointer-events:none;
+  background:#fff;color:#0b0809;font-weight:600;font-size:.95rem;padding:12px 18px;border-radius:8px;transition:.25s;max-width:calc(100vw - 36px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.row{animation:none}.rows,.toast,.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wall" aria-hidden="true"><div class="rows" id="rows"></div><div class="shade"></div></div>
+
+<header>
+  <a class="brand" href="/movies/">VARUN'S MOVIES</a>
+  <a class="quiet" id="homeLink" href="/">Back to site</a>
+  <button class="quiet" id="lock" hidden>Lock</button>
+</header>
+
+<main>
+  <section class="gate" id="gate" hidden>
+    <div class="card">
+      <h1>Movie night?</h1>
+      <p>Enter the password to get in.</p>
+      <form id="form">
+        <label class="f" for="pw">Password</label>
+        <div class="pwbox"><input class="in" id="pw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required><button type="button" id="pwShow">Show</button></div>
+        <div class="err" id="err" role="alert"></div>
+        <button class="btn red full" id="go">Unlock</button>
+        <label class="check"><input type="checkbox" id="keep"> Keep me unlocked on this device</label>
+      </form>
+    </div>
+  </section>
+
+  <section class="home" id="home" hidden>
+    <h1>PRESS PLAY</h1>
+    <p class="lede">Play copies your password and opens <b id="host"></b>. If you're still signed in there, you go right through. If not, just paste.</p>
+    <div class="acts">
+      <a class="btn play" id="play" target="_blank" rel="noopener noreferrer"><svg width="20" height="22" viewBox="0 0 20 22" fill="currentColor" aria-hidden="true"><path d="M1 1.4v19.2L19 11z"/></svg>Play</a>
+      <button class="btn grey" id="edit">Update login</button>
+    </div>
+    <dl class="creds">
+      <div class="cred"><dt>Username</dt><dd id="cu"></dd><div class="tools"><button class="mini" data-copy="u" aria-label="Copy username">Copy</button></div></div>
+      <div class="cred"><dt>Password</dt><dd id="cp"></dd><div class="tools"><button class="mini" id="reveal" aria-label="Show password">Show</button><button class="mini" data-copy="p" aria-label="Copy password">Copy</button></div></div>
+    </dl>
+    <div class="pending" id="pending" hidden><span>Your latest change is only on this device.</span><button class="mini" id="finish">Publish</button></div>
+  </section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <form id="ef">
+    <h2 id="dt">Update login</h2>
+    <p>Changed something on the movie site? Change it here too.</p>
+    <div class="fld"><label class="f" for="el">Website</label><input class="in" id="el" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" required></div>
+    <div class="fld"><label class="f" for="eu">Username</label><input class="in" id="eu" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required></div>
+    <div class="fld"><label class="f" for="ep">Password</label><input class="in" id="ep" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required></div>
+    <div class="fld"><label class="f" for="en">New password for this page (optional)</label><input class="in" id="en" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><p class="hint">Leave empty to keep unlocking this page the way you do now.</p></div>
+    <div class="err" id="eerr" role="alert"></div>
+    <div class="dacts"><button type="button" class="btn grey" data-close>Cancel</button><button class="btn red" id="save">Save</button></div>
+  </form>
+  <div id="pub" hidden>
+    <h2>Saved on this device</h2>
+    <p>To update your other devices too, publish it to your site. The text you paste is encrypted.</p>
+    <ol><li>Tap Copy and open GitHub.</li><li>Select everything in the file, then paste over it.</li><li>Tap Commit changes. It's live in about a minute.</li></ol>
+    <div class="dacts"><button type="button" class="btn grey" data-close>Later</button><a class="btn red" id="gh" target="_blank" rel="noopener noreferrer" href="https://github.com/varunraisinghal/varunraisinghal.github.io/edit/main/movies/vault.json">Copy and open GitHub</a></div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* Decorative posters: ten small scenes drawn as SVG. */
+(function(){
+  function R(n){var s=n*9301+49297;return function(){s=(s*9301+49297)%233280;return s/233280}}
+  function sky(a,b){return '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs><rect width="200" height="300" fill="url(#g)"/>'}
+  function stars(r,n){var o='';while(n--)o+='<circle cx="'+r()*200+'" cy="'+r()*170+'" r="'+(.4+r()*1.1)+'" fill="#fff" opacity="'+(.4+r()*.6)+'"/>';return o}
+  var r=R(7),i,a,s=[];
+  a=sky('#f2a33a','#c2302a')+'<circle cx="100" cy="142" r="52" fill="#ffe3a1"/><path d="M0 196q52-34 104-10t96-16v130H0z" fill="#7b1c25"/><path d="M0 236q66-34 128-8t72-8v80H0z" fill="#3a0d17"/><path d="M96 199v-13l3-5 3 5v13z" fill="#1c060b"/>';s.push(a);
+  a=sky('#101a3d','#d0466b');for(i=0;i<12;i++){var h=50+r()*120;a+='<rect x="'+i*17+'" y="'+(300-h)+'" width="16" height="'+h+'" fill="#0a0c1f"/>';for(var k=0;k<7;k++)a+='<rect x="'+(i*17+3+(k%2)*6)+'" y="'+(308-h+k*13)+'" width="3" height="5" fill="#ffd27a" opacity="'+(r()>.45?.9:.1)+'"/>'}s.push(a);
+  a=sky('#0a2b3c','#4aa3a0')+stars(r,40)+'<circle cx="142" cy="72" r="26" fill="#f3ecd2"/><path d="M0 218l52-84 34 48 34-70 80 122v66H0z" fill="#123c4a"/><path d="M0 256l62-54 50 42 40-30 48 40v46H0z" fill="#061a22"/>';s.push(a);
+  a='<rect width="200" height="300" fill="#170a0c"/><path d="M100-10L20 262h160z" fill="#e8b04c" opacity=".88"/><ellipse cx="100" cy="262" rx="80" ry="15" fill="#ffe2a0"/><circle cx="100" cy="178" r="9" fill="#170a0c"/><path d="M87 193q13-7 26 0l5 68H82z" fill="#170a0c"/>';s.push(a);
+  a=sky('#f4d6a0','#e88a5a');for(i=0;i<6;i++)a+='<path d="M0 '+(148+i*27)+'q25-24 50 0t50 0 50 0 50 0v160H0z" fill="'+['#1f8a8c','#17767c','#11626b','#0c4e58','#083b45','#052a33'][i]+'"/>';a+='<path d="M78 128h50l-9 16H87z" fill="#7a1f22"/><path d="M103 80v46h26z" fill="#fff5de"/>';s.push(a);
+  a='<rect width="200" height="300" fill="#0b0b1e"/>'+stars(r,70)+'<circle cx="100" cy="138" r="54" fill="#d35a3a"/><path d="M54 110q46 20 92 0M48 142q52 22 104 0" stroke="#f3a064" stroke-width="7" fill="none"/><ellipse cx="100" cy="140" rx="92" ry="17" fill="none" stroke="#f1d8a8" stroke-width="5" transform="rotate(-18 100 140)"/>';s.push(a);
+  a=sky('#321546','#f0603f')+'<path d="M0 170h200v130H0z" fill="#1c0c26"/><path d="M95 170h10l75 130H20z" fill="#0d0614"/><path d="M99 176h2l1 14h-4zM98 200h4l2 26h-8zM95 240h10l4 60H91z" fill="#ffd36b"/><circle cx="100" cy="152" r="30" fill="#ffc35c"/><path d="M0 170h200v4H0z" fill="#0d0614"/>';s.push(a);
+  a=sky('#0c2a22','#9cc487');for(i=0;i<3;i++)for(var j=0;j<7;j++){var x=j*34-10+i*9,y=120+i*48+r()*26;a+='<path d="M'+x+' 300V'+(y+34)+'l-18 0 18-'+(56+i*12)+' 18 '+(56+i*12)+'H'+(x+4)+'V300z" fill="'+['#2f6a4d','#174532','#08241a'][i]+'"/>'}s.push(a);
+  a='<rect width="200" height="300" fill="#d6242c"/>';for(i=9;i>0;i--)a+='<circle cx="'+(100+(i%2?4:-4))+'" cy="150" r="'+i*15+'" fill="'+(i%2?'#f6e7cf':'#d6242c')+'"/>';a+='<circle cx="100" cy="126" r="6" fill="#150608"/><path d="M92 134h16l12 22-6 3-9-14 2 34h-5l-2-20-2 20h-5l2-34-9 14-6-3z" fill="#150608"/>';s.push(a);
+  a='<rect width="200" height="300" fill="#e9b93a"/><path d="M58 66h84v196H58z" fill="#231a12"/><path d="M66 74h68v188l-68-0z" fill="#fff3cc"/><path d="M66 262h68l58 38H8z" fill="#fff3cc"/><circle cx="104" cy="164" r="8" fill="#231a12"/><path d="M93 177q11-6 22 0l3 85H90z" fill="#231a12"/>';s.push(a);
+  var src=s.map(function(x){return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300" preserveAspectRatio="xMidYMid slice">'+x+'</svg>')});
+  var out='';for(var q=0;q<6;q++){var one='';for(i=0;i<10;i++)one+='<img alt="" src="'+src[(i*3+q*4)%10]+'">';out+='<div class="row">'+one+one+'</div>'}
+  document.getElementById('rows').innerHTML=out;
+})();
+
+/* The login is encrypted (PBKDF2-SHA256 + AES-256-GCM) in vault.json; the password decrypts it in the browser. */
+(function(){
+  var $=function(id){return document.getElementById(id)},LS='movies.vault';
+  var vault,key,data,shown=false,pend=false,tt;
+  var b=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})};
+  var s64=function(u){return btoa(String.fromCharCode.apply(null,new Uint8Array(u)))};
+  var rnd=function(n){return crypto.getRandomValues(new Uint8Array(n))};
+  async function derive(pw,salt,n){
+    var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+    return crypto.subtle.deriveKey({name:'PBKDF2',salt:b(salt),iterations:n,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  }
+  async function dec(k,v){return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(v.i)},k,b(v.c))))}
+  function store(){try{return JSON.parse(localStorage.getItem(LS))}catch(e){return null}}
+  /* Remembered device: keep only the non-extractable key, never the password. */
+  function idb(mode,fn){return new Promise(function(ok,no){var o=indexedDB.open('movies',1);
+    o.onupgradeneeded=function(){o.result.createObjectStore('k')};o.onerror=function(){no(o.error)};
+    o.onsuccess=function(){var t=o.result.transaction('k',mode),q=fn(t.objectStore('k'));t.oncomplete=function(){o.result.close();ok(q.result)};t.onerror=function(){no(t.error)}}})}
+  var getKey=function(){return idb('readonly',function(s){return s.get('key')}).catch(function(){return null})};
+  var putKey=function(k){return idb('readwrite',function(s){return s.put(k,'key')}).catch(function(){})};
+  var delKey=function(){return idb('readwrite',function(s){return s.delete('key')}).catch(function(){})};
+
+  function toast(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(function(){$('toast').classList.remove('on')},2600)}
+  function copy(t,m){return navigator.clipboard.writeText(t).then(function(){toast(m);return true},function(){toast("Couldn't copy. Press and hold the text to copy it.");return false})}
+  function link(v){try{v=v.trim();var u=new URL(/^[a-z][a-z0-9+.-]*:/i.test(v)?v:'https://'+v);return /^https?:$/.test(u.protocol)&&u.hostname.indexOf('.')>0?u.href:null}catch(e){return null}}
+
+  function render(){
+    var u=link(data.l);$('play').href=u||'#';$('host').textContent=u?new URL(u).hostname:'';
+    $('cu').textContent=data.u;$('cp').textContent=shown?data.p:'••••••••';
+    $('reveal').textContent=shown?'Hide':'Show';$('reveal').setAttribute('aria-label',shown?'Hide password':'Show password');
+    $('pending').hidden=!pend;
+  }
+  function open_(){$('gate').hidden=true;$('home').hidden=false;$('lock').hidden=false;$('homeLink').hidden=true;document.body.classList.add('open');render()}
+  function gate(){$('home').hidden=true;$('gate').hidden=false;$('lock').hidden=true;$('homeLink').hidden=false;document.body.classList.remove('open');if(matchMedia('(hover:hover)').matches)$('pw').focus()}
+
+  (async function(){
+    var pub=null,loc=store();
+    try{var r=await fetch('/movies/vault.json',{cache:'no-store'});if(r.ok)pub=await r.json()}catch(e){}
+    if(loc&&(!pub||loc.t>pub.t)){vault=loc;pend=true}else{vault=pub;try{localStorage.removeItem(LS)}catch(e){}}
+    if(!vault){gate();$('err').textContent="Couldn't load the page's data. Check your connection and refresh.";$('go').disabled=true;return}
+    var k=await getKey();
+    if(k){try{data=await dec(k,vault);key=k;$('keep').checked=true;return open_()}catch(e){await delKey()}}
+    gate();
+  })();
+
+  $('form').addEventListener('submit',async function(e){
+    e.preventDefault();if(!vault)return;$('err').textContent='';$('go').disabled=true;$('go').textContent='Unlocking…';
+    try{key=await derive($('pw').value,vault.s,vault.n);data=await dec(key,vault);if($('keep').checked)await putKey(key);$('pw').value='';open_();scrollTo(0,0)}
+    catch(x){$('err').textContent="That password isn't right. Check the capital letter and try again.";$('pw').select()}
+    $('go').disabled=false;$('go').textContent='Unlock';
+  });
+  $('pwShow').onclick=function(){var t=$('pw').type==='password';$('pw').type=t?'text':'password';this.textContent=t?'Hide':'Show'};
+  $('lock').onclick=async function(){await delKey();key=data=null;shown=false;$('keep').checked=false;$('cu').textContent=$('cp').textContent='';gate()};
+  $('reveal').onclick=function(){shown=!shown;render()};
+  document.querySelectorAll('[data-copy]').forEach(function(x){x.onclick=function(){var f=x.dataset.copy;copy(data[f],f==='u'?'Username copied':'Password copied')}});
+  $('play').onclick=function(){copy(data.p,'Password copied')};
+
+  function step(p){$('ef').hidden=p;$('pub').hidden=!p}
+  $('edit').onclick=function(){step(false);$('eerr').textContent='';$('el').value=data.l;$('eu').value=data.u;$('ep').value=data.p;$('en').value='';$('dlg').showModal()};
+  $('finish').onclick=function(){step(true);$('dlg').showModal()};
+  document.querySelectorAll('[data-close]').forEach(function(x){x.onclick=function(){$('dlg').close()}});
+  $('gh').onclick=function(){copy(JSON.stringify(vault),'Copied. Paste it on GitHub.')};
+  $('ef').addEventListener('submit',async function(e){
+    e.preventDefault();var l=link($('el').value);
+    if(!l){$('eerr').textContent='That website address doesn\'t look right. Try something like example.com.';return}
+    $('save').disabled=true;
+    try{
+      var nd={l:l,u:$('eu').value.trim(),p:$('ep').value},np=$('en').value,k=key,s=vault.s,n=vault.n;
+      if(np){s=s64(rnd(16));k=await derive(np,s,n)}
+      var iv=rnd(12),c=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(JSON.stringify(nd)));
+      var nv={v:1,t:Math.max(Date.now(),vault.t+1),n:n,s:s,i:s64(iv),c:s64(c)};
+      localStorage.setItem(LS,JSON.stringify(nv));
+      vault=nv;key=k;data=nd;pend=true;if(np&&await getKey())await putKey(k);
+      render();step(true);
+    }catch(x){$('eerr').textContent="Couldn't save on this device. Private browsing can block saving."}
+    $('save').disabled=false;
+  });
+})();
+</script>
+</body>
+</html>
