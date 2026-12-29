@@ -61,7 +61,7 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 
 /* ---------- nav ---------- */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;border-bottom:1px solid transparent;transition:.3s}
-.nav.scrolled{background:rgba(10,10,11,.78);backdrop-filter:blur(14px) saturate(140%);
+.nav.scrolled{background:rgba(10,10,11,.96);backdrop-filter:blur(14px) saturate(140%);
   -webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom-color:var(--border)}
 .nav-inner{max-width:var(--max);margin:0 auto;padding:13px 20px;display:flex;align-items:center;gap:14px}
 .mark{font-family:'Instrument Serif',serif;font-size:1.3rem;text-decoration:none;white-space:nowrap;letter-spacing:-.01em}
@@ -242,11 +242,13 @@ div.mu{display:flex;align-items:center;gap:10px;padding:11px 14px;background:var
 .faq[open] summary::after{content:'\2212'}
 .faq-a{padding:0 18px 17px;color:var(--text-muted);font-size:.94rem;max-width:70ch}
 .faq-a b{color:var(--text)} .faq-a ul{margin:8px 0 0 18px}
+.ai .faq-a h5{font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-dim);margin:14px 0 3px}
+.ainote{margin-top:10px;padding:10px 13px;border-radius:var(--r-sm);background:rgba(129,140,248,.08);font-size:.86rem;color:var(--text-muted)}.ainote b{color:var(--accent-2)}
 /* ---------- share ---------- */
-.share{color:var(--text-dim);opacity:.6;width:26px;height:26px;position:relative;display:inline-grid;place-items:center;border-radius:50%;flex:none;vertical-align:middle;margin:-4px -6px -4px 2px;touch-action:manipulation}
+.share{color:var(--text-dim);width:26px;height:26px;position:relative;display:inline-grid;place-items:center;border-radius:50%;flex:none;vertical-align:middle;margin:-4px -6px -4px 2px;touch-action:manipulation}
 .share::before{content:'';position:absolute;inset:-9px}
-.share:hover,.share:focus-visible{opacity:1;color:var(--accent);background:rgba(255,255,255,.06)}
-.share.txt{width:auto;display:inline-flex;gap:5px;align-items:center;font-size:.78rem;font-weight:600;padding:0 8px;margin:8px 0 0 -8px;opacity:.8;border-radius:var(--r-pill)}
+.share:hover,.share:focus-visible{color:var(--accent);background:rgba(255,255,255,.06)}
+.share.txt{width:auto;display:inline-flex;gap:5px;align-items:center;font-size:.78rem;font-weight:600;padding:0 8px;margin:8px 0 0 -8px;border-radius:var(--r-pill)}
 .faq-a .share.txt::after{content:'Share'}.faq-a .share.txt,.hd .share.txt{display:flex;width:fit-content}.canh b,.prop-h .prop-t{flex:1}.stamp .share{margin:-10px 0 -10px 6px}
 .canh .tag,.prop-h .tag{margin-top:2px}
 .lit{border-color:var(--accent)!important;box-shadow:0 0 0 3px rgba(34,211,238,.22)}.rule.lit{border-radius:8px}
