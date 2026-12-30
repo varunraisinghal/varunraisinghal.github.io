@@ -57,7 +57,6 @@ label.f{display:block;font-size:.88rem;font-weight:600;color:var(--muted);margin
 .btn:active{transform:scale(.98)}
 .btn[disabled]{opacity:.6;cursor:wait}
 .red{background:var(--red);color:#fff}.red:hover{background:var(--red-hi)}
-.grey{background:rgba(126,110,114,.5);color:#fff}.grey:hover{background:rgba(126,110,114,.75)}
 .full{width:100%}
 .err{color:var(--err);font-size:.92rem;min-height:1.5em;margin:8px 0}
 .check{display:flex;align-items:center;gap:11px;padding:14px 0 0;color:var(--muted);font-size:.94rem;cursor:pointer}
@@ -77,21 +76,12 @@ label.f{display:block;font-size:.88rem;font-weight:600;color:var(--muted);margin
 .cred .tools{display:flex;gap:6px}
 .mini{min-height:44px;min-width:62px;padding:0 13px;border-radius:6px;background:rgba(255,255,255,.1);font-weight:600;font-size:.9rem}
 .mini:hover{background:rgba(255,255,255,.2)}
-.pending{margin-top:18px;max-width:680px;background:#4a1216;border-radius:10px;padding:14px 14px 14px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:.95rem}
 @media(max-width:560px){
   .cred{grid-template-columns:1fr auto;padding-left:18px}.cred dt{grid-column:1/-1;margin-bottom:-6px}
   .acts .btn{flex:1 1 100%}.home{padding-top:12vh}
   .row img{width:128px;height:192px}
 }
 
-dialog{margin:auto;width:min(480px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;background:#181213;color:#fff;border:1px solid #362b2e;border-radius:12px;padding:28px 24px}
-dialog::backdrop{background:rgba(5,3,4,.8)}
-dialog h2{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:1.9rem;line-height:1.15;margin-bottom:6px}
-dialog p{color:var(--muted);font-size:.95rem}
-.fld{margin-top:16px}
-.hint{font-size:.86rem;margin-top:7px}
-.dacts{display:flex;gap:10px;margin-top:22px}.dacts .btn{flex:1;padding:0 12px;text-align:center}#pub .dacts{flex-direction:column-reverse}#pub .dacts .btn{flex:none}
-dialog ol{margin:16px 0 0 1.2em;display:grid;gap:9px;color:#eee5e6}
 .toast{position:fixed;z-index:20;left:50%;bottom:max(26px,env(safe-area-inset-bottom));transform:translate(-50%,24px);opacity:0;pointer-events:none;
   background:#fff;color:#0b0809;font-weight:600;font-size:.95rem;padding:12px 18px;border-radius:8px;transition:.25s;max-width:calc(100vw - 36px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -124,37 +114,17 @@ dialog ol{margin:16px 0 0 1.2em;display:grid;gap:9px;color:#eee5e6}
 
   <section class="home" id="home" hidden>
     <h1>PRESS PLAY</h1>
-    <p class="lede">Play copies your password and opens <b id="host"></b>. If you're still signed in there, you go right through. If not, just paste.</p>
+    <p class="lede">Play copies the password and opens <b id="host"></b>. If you're still signed in there, you go right through. If not, just paste.</p>
     <div class="acts">
       <a class="btn play" id="play" target="_blank" rel="noopener noreferrer"><svg width="20" height="22" viewBox="0 0 20 22" fill="currentColor" aria-hidden="true"><path d="M1 1.4v19.2L19 11z"/></svg>Play</a>
-      <button class="btn grey" id="edit">Update login</button>
     </div>
     <dl class="creds">
       <div class="cred"><dt>Username</dt><dd id="cu"></dd><div class="tools"><button class="mini" data-copy="u" aria-label="Copy username">Copy</button></div></div>
       <div class="cred"><dt>Password</dt><dd id="cp"></dd><div class="tools"><button class="mini" id="reveal" aria-label="Show password">Show</button><button class="mini" data-copy="p" aria-label="Copy password">Copy</button></div></div>
     </dl>
-    <div class="pending" id="pending" hidden><span>Your latest change is only on this device.</span><button class="mini" id="finish">Publish</button></div>
   </section>
 </main>
 
-<dialog id="dlg" aria-labelledby="dt">
-  <form id="ef">
-    <h2 id="dt">Update login</h2>
-    <p>Changed something on the movie site? Change it here too.</p>
-    <div class="fld"><label class="f" for="el">Website</label><input class="in" id="el" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" required></div>
-    <div class="fld"><label class="f" for="eu">Username</label><input class="in" id="eu" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required></div>
-    <div class="fld"><label class="f" for="ep">Password</label><input class="in" id="ep" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required></div>
-    <div class="fld"><label class="f" for="en">New password for this page (optional)</label><input class="in" id="en" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><p class="hint">Leave empty to keep unlocking this page the way you do now.</p></div>
-    <div class="err" id="eerr" role="alert"></div>
-    <div class="dacts"><button type="button" class="btn grey" data-close>Cancel</button><button class="btn red" id="save">Save</button></div>
-  </form>
-  <div id="pub" hidden>
-    <h2>Saved on this device</h2>
-    <p>To update your other devices too, publish it to your site. The text you paste is encrypted.</p>
-    <ol><li>Tap Copy and open GitHub.</li><li>Select everything in the file, then paste over it.</li><li>Tap Commit changes. It's live in about a minute.</li></ol>
-    <div class="dacts"><button type="button" class="btn grey" data-close>Later</button><a class="btn red" id="gh" target="_blank" rel="noopener noreferrer" href="https://github.com/varunraisinghal/varunraisinghal.github.io/edit/main/movies/vault.json">Copy and open GitHub</a></div>
-  </div>
-</dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -181,17 +151,16 @@ dialog ol{margin:16px 0 0 1.2em;display:grid;gap:9px;color:#eee5e6}
 
 /* The login is encrypted (PBKDF2-SHA256 + AES-256-GCM) in vault.json; the password decrypts it in the browser. */
 (function(){
-  var $=function(id){return document.getElementById(id)},LS='movies.vault';
-  var vault,key,data,shown=false,pend=false,tt;
+  var $=function(id){return document.getElementById(id)};
+  var vault,key,data,shown=false,tt;
   var b=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})};
-  var s64=function(u){return btoa(String.fromCharCode.apply(null,new Uint8Array(u)))};
-  var rnd=function(n){return crypto.getRandomValues(new Uint8Array(n))};
   async function derive(pw,salt,n){
     var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
-    return crypto.subtle.deriveKey({name:'PBKDF2',salt:b(salt),iterations:n,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+    return crypto.subtle.deriveKey({name:'PBKDF2',salt:b(salt),iterations:n,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
   }
+  /* Page password ignores capitals, spaces and punctuation. */
+  var norm=function(p){return p.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')||p};
   async function dec(k,v){return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(v.i)},k,b(v.c))))}
-  function store(){try{return JSON.parse(localStorage.getItem(LS))}catch(e){return null}}
   /* Remembered device: keep only the non-extractable key, never the password. */
   function idb(mode,fn){return new Promise(function(ok,no){var o=indexedDB.open('movies',1);
     o.onupgradeneeded=function(){o.result.createObjectStore('k')};o.onerror=function(){no(o.error)};
@@ -208,15 +177,13 @@ dialog ol{margin:16px 0 0 1.2em;display:grid;gap:9px;color:#eee5e6}
     var u=link(data.l);$('play').href=u||'#';$('host').textContent=u?new URL(u).hostname:'';
     $('cu').textContent=data.u;$('cp').textContent=shown?data.p:'••••••••';
     $('reveal').textContent=shown?'Hide':'Show';$('reveal').setAttribute('aria-label',shown?'Hide password':'Show password');
-    $('pending').hidden=!pend;
   }
   function open_(){$('gate').hidden=true;$('home').hidden=false;$('lock').hidden=false;$('homeLink').hidden=true;document.body.classList.add('open');render()}
   function gate(){$('home').hidden=true;$('gate').hidden=false;$('lock').hidden=true;$('homeLink').hidden=false;document.body.classList.remove('open');if(matchMedia('(hover:hover)').matches)$('pw').focus()}
 
   (async function(){
-    var pub=null,loc=store();
-    try{var r=await fetch('/movies/vault.json',{cache:'no-store'});if(r.ok)pub=await r.json()}catch(e){}
-    if(loc&&(!pub||loc.t>pub.t)){vault=loc;pend=true}else{vault=pub;try{localStorage.removeItem(LS)}catch(e){}}
+    try{localStorage.removeItem('movies.vault')}catch(e){}
+    try{var r=await fetch('/movies/vault.json',{cache:'no-store'});if(r.ok)vault=await r.json()}catch(e){}
     if(!vault){gate();$('err').textContent="Couldn't load the page's data. Check your connection and refresh.";$('go').disabled=true;return}
     var k=await getKey();
     if(k){try{data=await dec(k,vault);key=k;$('keep').checked=true;return open_()}catch(e){await delKey()}}
@@ -225,8 +192,8 @@ dialog ol{margin:16px 0 0 1.2em;display:grid;gap:9px;color:#eee5e6}
 
   $('form').addEventListener('submit',async function(e){
     e.preventDefault();if(!vault)return;$('err').textContent='';$('go').disabled=true;$('go').textContent='Unlocking…';
-    try{key=await derive($('pw').value,vault.s,vault.n);data=await dec(key,vault);if($('keep').checked)await putKey(key);$('pw').value='';open_();scrollTo(0,0)}
-    catch(x){$('err').textContent="That password isn't right. Check the capital letter and try again.";$('pw').select()}
+    try{var raw=$('pw').value,k;try{k=await derive(norm(raw),vault.s,vault.n);data=await dec(k,vault)}catch(x){k=await derive(raw,vault.s,vault.n);data=await dec(k,vault)}key=k;if($('keep').checked)await putKey(key);$('pw').value='';open_();scrollTo(0,0)}
+    catch(x){$('err').textContent="That password isn't right. Try again.";$('pw').select()}
     $('go').disabled=false;$('go').textContent='Unlock';
   });
   $('pwShow').onclick=function(){var t=$('pw').type==='password';$('pw').type=t?'text':'password';this.textContent=t?'Hide':'Show'};
@@ -235,26 +202,6 @@ dialog ol{margin:16px 0 0 1.2em;display:grid;gap:9px;color:#eee5e6}
   document.querySelectorAll('[data-copy]').forEach(function(x){x.onclick=function(){var f=x.dataset.copy;copy(data[f],f==='u'?'Username copied':'Password copied')}});
   $('play').onclick=function(){copy(data.p,'Password copied')};
 
-  function step(p){$('ef').hidden=p;$('pub').hidden=!p}
-  $('edit').onclick=function(){step(false);$('eerr').textContent='';$('el').value=data.l;$('eu').value=data.u;$('ep').value=data.p;$('en').value='';$('dlg').showModal()};
-  $('finish').onclick=function(){step(true);$('dlg').showModal()};
-  document.querySelectorAll('[data-close]').forEach(function(x){x.onclick=function(){$('dlg').close()}});
-  $('gh').onclick=function(){copy(JSON.stringify(vault),'Copied. Paste it on GitHub.')};
-  $('ef').addEventListener('submit',async function(e){
-    e.preventDefault();var l=link($('el').value);
-    if(!l){$('eerr').textContent='That website address doesn\'t look right. Try something like example.com.';return}
-    $('save').disabled=true;
-    try{
-      var nd={l:l,u:$('eu').value.trim(),p:$('ep').value},np=$('en').value,k=key,s=vault.s,n=vault.n;
-      if(np){s=s64(rnd(16));k=await derive(np,s,n)}
-      var iv=rnd(12),c=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(JSON.stringify(nd)));
-      var nv={v:1,t:Math.max(Date.now(),vault.t+1),n:n,s:s,i:s64(iv),c:s64(c)};
-      localStorage.setItem(LS,JSON.stringify(nv));
-      vault=nv;key=k;data=nd;pend=true;if(np&&await getKey())await putKey(k);
-      render();step(true);
-    }catch(x){$('eerr').textContent="Couldn't save on this device. Private browsing can block saving."}
-    $('save').disabled=false;
-  });
 })();
 </script>
 </body>
