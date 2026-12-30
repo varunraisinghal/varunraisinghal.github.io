@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Varun Singhal</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0b">
+<script>
+// Addresses here are case-sensitive, so send any spelling to the real page.
+(function () {
+    var pages = { '': '/', 'tv': '/tv/', 'tvwrapped': '/tv/', 'tv/privacy': '/tv/privacy.html', 'tv/r': '/tv/r/', 'movies': '/movies/', 'movie': '/movies/', 'flixify': '/Flixify/', 'resume': '/VarunSinghalResume.pdf', 'varunsinghalresume.pdf': '/VarunSinghalResume.pdf' };
+    var path = location.pathname;
+    try { path = decodeURIComponent(path); } catch (e) {}
+    var key = path.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s_-]/g, '').replace(/\/+/g, '/').replace(/^\/|\/$/g, '').replace(/(^|\/)index(\.html)?$/, '').replace(/\.html$/, '');
+    var to = Object.prototype.hasOwnProperty.call(pages, key) && pages[key];
+    if (to && to !== location.pathname) { document.documentElement.style.visibility = 'hidden'; location.replace(to + location.search + location.hash); }
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='34' fill='%2322d3ee'%3EVS%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 32px 24px; color: #fafafa; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; line-height: 1.6;
+    background: radial-gradient(ellipse 70% 45% at 50% -10%, rgba(34,211,238,.14), transparent 70%) #0a0a0b; }
+main { width: 100%; max-width: 560px; }
+h1 { font: 400 clamp(3rem, 13vw, 5.2rem)/1 'Instrument Serif', serif; letter-spacing: -.025em; }
+h1 em { color: #22d3ee; }
+p { color: #a1a1aa; font-size: 1.05rem; margin: 18px 0 30px; }
+nav { display: flex; flex-wrap: wrap; gap: 10px; }
+a { color: #fafafa; text-decoration: none; font-weight: 600; font-size: .95rem; padding: 12px 20px; border: 1px solid #34343b; border-radius: 999px; }
+a:hover { border-color: #22d3ee; }
+a.main { background: #22d3ee; border-color: #22d3ee; color: #0a0a0b; }
+:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+    <h1>Nothing <em>here.</em></h1>
+    <p>That page doesn't exist, but these do.</p>
+    <nav aria-label="Pages"><a class="main" href="/">Home</a><a href="/tv/">TV Wrapped</a><a href="/Flixify/">Flixify</a><a href="/movies/">Movies</a></nav>
+</main>
+</body>
+</html>

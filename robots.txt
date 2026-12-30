@@ -1,2 +1,12 @@
+# Link previews in chat and social apps
+User-agent: Twitterbot
+User-agent: facebookexternalhit
+User-agent: LinkedInBot
+User-agent: Slackbot-LinkExpanding
+User-agent: Discordbot
+User-agent: WhatsApp
+User-agent: TelegramBot
+Allow: /
+
 User-agent: *
 Disallow: /Flixify/

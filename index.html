@@ -4,12 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Varun Singhal | Software Engineer</title>
-    <meta name="description" content="Varun Singhal: software engineer finishing a master's in CS (AI) at USC. Previously GEICO and AWS.">
+    <meta name="description" content="Software engineer with a master's in CS (AI) from USC, finished December 2026. Previously GEICO, Mercor and AWS.">
     <meta name="theme-color" content="#0a0a0b">
-    <meta property="og:title" content="Varun Singhal | Software Engineer">
-    <meta property="og:description" content="Software engineer finishing a master's in CS (AI) at USC. Previously GEICO and AWS.">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Varun Singhal">
+    <meta property="og:title" content="Varun Singhal | Software Engineer">
+    <meta property="og:description" content="Software engineer with a master's in CS (AI) from USC, finished December 2026. Previously GEICO, Mercor and AWS.">
     <meta property="og:url" content="https://varunraisinghal.com/">
+    <meta property="og:image" content="https://varunraisinghal.com/og/home.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Varun Singhal, software engineer">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='34' fill='%2322d3ee'%3EVS%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +29,7 @@
             --border-strong: #34343b;
             --text: #fafafa;
             --text-muted: #a1a1aa;
-            --text-dim: #71717a;
+            --text-dim: #8b8b95;
             --accent: #22d3ee;
             --accent-2: #818cf8;
             --accent-glow: rgba(34, 211, 238, 0.14);
@@ -106,6 +112,9 @@
         .nav-links .nav-movies { display: inline-flex; align-items: center; gap: 7px; color: var(--text); border: 1px solid var(--border-strong); padding: 7px 13px; margin-left: 4px; }
         .nav-links .nav-movies svg { color: #ef3640; flex-shrink: 0; }
         .nav-links .nav-movies:hover { border-color: #ef3640; background: rgba(239, 54, 64, 0.12); }
+
+        .fun, .fun-menu { display: flex; align-items: center; gap: 4px; list-style: none; }
+        .fun-btn { display: none; }
 
         /* ---------- hero ---------- */
         .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 120px 0 72px; }
@@ -346,7 +355,23 @@
             .stat:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
         }
         @media (max-width: 800px) {
-            .nav-links li:not(.keep) { display: none; }
+            .nav-links > li:not(.keep) { display: none; }
+            .fun { position: relative; }
+            .fun-btn {
+                display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 0; border-radius: 999px; background: none;
+                font: inherit; font-size: 0.875rem; color: var(--text-muted); cursor: pointer;
+            }
+            .fun-btn svg { transition: transform 0.2s ease; }
+            .fun.open .fun-btn { color: var(--text); background: rgba(255,255,255,0.08); }
+            .fun.open .fun-btn svg { transform: rotate(180deg); }
+            .fun-menu {
+                position: absolute; top: calc(100% + 10px); right: 0; min-width: 176px; padding: 8px; flex-direction: column; align-items: stretch; gap: 2px;
+                background: #17171a; border: 1px solid var(--border-strong); border-radius: 18px; box-shadow: 0 18px 44px rgba(0,0,0,0.6);
+                visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+            }
+            .fun.open .fun-menu { visibility: visible; opacity: 1; transform: none; }
+            .nav-links .fun-menu a { display: flex; align-items: center; padding: 12px 14px; font-size: 0.95rem; color: var(--text); border: 0; border-radius: 12px; margin: 0; }
+            .nav-links .fun-menu .nav-movies { flex-direction: row-reverse; justify-content: space-between; }
         }
         @media (max-width: 720px) {
             .job { grid-template-columns: 1fr; gap: 12px; padding: 24px; }
@@ -363,8 +388,6 @@
         @media (max-width: 480px) {
             .nav-inner { padding-left: 16px; padding-right: 16px; gap: 8px; }
             .nav-links { gap: 0; }
-            .nav-links a { padding: 8px 9px; font-size: 0.82rem; white-space: nowrap; }
-            .nav-links .nav-movies { padding: 7px 10px; gap: 5px; margin-left: 0; }
         }
         @media (max-width: 420px) {
             .stats { grid-template-columns: 1fr; }
@@ -373,9 +396,8 @@
             .metrics { grid-template-columns: 1fr; }
         }
         @media (max-width: 350px) {
-            .nav-inner { padding-left: 10px; padding-right: 10px; gap: 4px; }
-            .nav-links a { padding: 8px 5px; font-size: 0.74rem; }
-            .nav-links .nav-movies, .nav-links .nav-cta { padding: 6px 7px; }
+            .nav-links > li > a, .fun-btn { padding: 8px 8px; font-size: 0.82rem; }
+            .eyebrow { font-size: 0.7rem; }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
@@ -391,26 +413,31 @@
 
     <header class="nav" id="nav">
         <div class="nav-inner">
-            <a href="#top" class="mark" aria-label="Varun Singhal, back to top">V<span>.</span>S</a>
+            <a href="#top" class="mark" aria-label="V.S, Varun Singhal, back to top">V<span>.</span>S</a>
             <ul class="nav-links">
-                <li><a href="#work">Work</a></li>
+                <li class="keep"><a href="#work">Work</a></li>
                 <li><a href="#research">Research</a></li>
-                <li><a href="#projects">Projects</a></li>
+                <li class="keep"><a href="#projects">Projects</a></li>
                 <li><a href="#education">Education</a></li>
-                <li class="keep"><a href="/tv/">TV Wrapped</a></li>
-                <li class="keep"><a href="/Flixify/">Flixify</a></li>
-                <li class="keep"><a href="/movies/" class="nav-movies"><svg width="9" height="11" viewBox="0 0 9 11" fill="currentColor" aria-hidden="true"><path d="M0 0v11l9-5.5z"/></svg>Movies</a></li>
+                <li class="keep fun" id="fun">
+                    <button type="button" class="fun-btn" id="funBtn" aria-expanded="false" aria-controls="funMenu">Fun<svg width="10" height="7" viewBox="0 0 10 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.2l4 4 4-4"/></svg></button>
+                    <ul class="fun-menu" id="funMenu">
+                        <li><a href="/tv/">TV Wrapped</a></li>
+                        <li><a href="/Flixify/">Flixify</a></li>
+                        <li><a href="/movies/" class="nav-movies"><svg width="9" height="11" viewBox="0 0 9 11" fill="currentColor" aria-hidden="true"><path d="M0 0v11l9-5.5z"/></svg>Movies</a></li>
+                    </ul>
+                </li>
                 <li class="keep"><a href="VarunSinghalResume.pdf" class="nav-cta" download>Résumé</a></li>
             </ul>
         </div>
     </header>
 
-    <div class="wrap" id="top">
+    <main class="wrap" id="top">
         <div class="grid"></div>
 
         <!-- ================= HERO ================= -->
         <section class="hero">
-            <div class="eyebrow reveal"><span class="dot"></span>MS at USC · Open to full-time</div>
+            <div class="eyebrow reveal"><span class="dot"></span>USC MS, Dec 2026 · Open to full-time</div>
             <h1 class="name reveal"><span class="grad">Varun Singhal</span></h1>
             <p class="tagline reveal">Building software is how I get to be <em>creative</em>.</p>
             <p class="intro reveal">
@@ -418,7 +445,7 @@
                 the things I build to actually mean something. I'm always down to talk about ideas, share a few of mine, or
                 come up with something new together.
             </p>
-            <p class="prev reveal">Previously at <strong>GEICO</strong>, <strong>Mercor</strong>, and <strong>AWS</strong></p>
+            <p class="prev reveal">Just finished my master's at <strong>USC</strong>, December 2026.<br>Previously at <strong>GEICO</strong>, <strong>Mercor</strong>, and <strong>AWS</strong></p>
             <div class="actions reveal">
                 <a href="VarunSinghalResume.pdf" download class="btn btn-primary">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -627,7 +654,7 @@
                 <article class="card edu reveal">
                     <div class="edu-school">University of Southern California</div>
                     <div class="edu-degree">M.S. Computer Science, Artificial Intelligence</div>
-                    <div class="edu-row"><span>Jan 2025 – Dec 2026</span><span class="hl">AI · ML · Quantum Computing + Cryptography</span></div>
+                    <div class="edu-row"><span>Jan 2025 – Dec 2026, just finished</span><span class="hl">AI · ML · Quantum Computing + Cryptography</span></div>
                 </article>
                 <article class="card edu reveal">
                     <div class="edu-school">University of California, San Diego</div>
@@ -666,7 +693,7 @@
             </span>
             <span>© <span id="year">2026</span> Varun Singhal</span>
         </footer>
-    </div>
+    </main>
 
     <!-- ================= CSCI 571 VAULT ================= -->
     <dialog class="vault" id="vault" aria-labelledby="vaultTitle">
@@ -725,6 +752,14 @@
                     card.style.setProperty('--my', (e.clientY - r.top) + 'px');
                 });
             });
+
+            // Phone menu: side projects live under "Fun"
+            var fun = document.getElementById('fun'), funBtn = document.getElementById('funBtn');
+            var setFun = function (o) { fun.classList.toggle('open', o); funBtn.setAttribute('aria-expanded', o); };
+            funBtn.addEventListener('click', function () { setFun(!fun.classList.contains('open')); });
+            document.addEventListener('click', function (e) { if (!fun.contains(e.target)) setFun(false); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fun.classList.contains('open')) { setFun(false); funBtn.focus(); } });
+            fun.addEventListener('focusout', function (e) { if (e.relatedTarget && !fun.contains(e.relatedTarget)) setFun(false); });
 
             document.getElementById('year').textContent = new Date().getFullYear();
         })();
