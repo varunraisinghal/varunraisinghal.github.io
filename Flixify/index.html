@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Flixify Forever | Dynasty League</title>
+<title>Flixify</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230a0a0b'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='32' fill='%2322d3ee'%3EF%3C/text%3E%3C/svg%3E">
@@ -244,6 +244,20 @@ div.mu{display:flex;align-items:center;gap:10px;padding:11px 14px;background:var
 .faq-a b{color:var(--text)} .faq-a ul{margin:8px 0 0 18px}
 .ai .faq-a h5{font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-dim);margin:14px 0 3px}
 .ainote{margin-top:10px;padding:10px 13px;border-radius:var(--r-sm);background:rgba(129,140,248,.08);font-size:.86rem;color:var(--text-muted)}.ainote b{color:var(--accent-2)}
+.vs2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.vs2>div:last-child{text-align:right}.vs2 b{display:block;font-family:'Instrument Serif',serif;font-weight:400;font-size:1.9rem;line-height:1.1}.vs2 small{color:var(--text-dim);font-size:.8rem}.vs2 i{display:block;font-style:normal;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.45rem;margin-top:6px}
+.pb{height:14px;border-radius:7px;background:var(--accent-2);overflow:hidden;margin-top:14px}.pb i{display:block;height:100%;background:var(--accent);border-right:3px solid var(--surface)}.pbl{display:flex;justify-content:space-between;font-size:.86rem;font-weight:600;margin-top:6px}
+.ods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.odd{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;padding:8px 13px;border-radius:var(--r-sm);background:var(--surface-2);border:1px solid var(--border);text-align:left;font-size:.88rem;min-width:0;touch-action:manipulation}
+.odd span{min-width:0;overflow-wrap:anywhere}.odd b{font-family:'JetBrains Mono',monospace;color:var(--accent);flex:none}.odd:hover{border-color:var(--accent)}
+.odd.on,.mini.on{background:var(--accent);color:#06252b;border-color:var(--accent)}.odd.on b{color:#06252b}
+.slip{margin-top:14px;border-color:rgba(34,211,238,.35)}.slip p{margin:12px 0}
+.ou{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--border);font-size:.88rem}.ou>span:last-child{display:flex;gap:6px;flex:none}.ou b{font-family:'JetBrains Mono',monospace}
+.mini{min-height:36px;padding:0 11px;border-radius:var(--r-pill);border:1px solid var(--border-strong);font-size:.8rem;font-weight:600;touch-action:manipulation}
+.wu p{color:var(--text-muted);margin-bottom:12px}.wu b{color:var(--text)}
+.lp{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--border);font-size:.92rem}.lp small{display:block;color:var(--text-dim);font-size:.78rem;margin-top:2px}.lp>b{font-family:'JetBrains Mono',monospace}
+.eg{display:grid;grid-template-columns:1fr minmax(0,1.6fr) 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--border);align-items:center}.eg span{text-align:center;color:var(--text-muted);font-size:.87rem}.eg b{font-family:'JetBrains Mono',monospace;font-size:.94rem}.eg b:last-child{text-align:right}
+.form{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;height:150px;align-items:end}.form div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}.form i{width:100%;border-radius:4px 4px 0 0;background:#52525b}.form .w i{background:var(--green)}.form small,.form b{font-size:.62rem;color:var(--text-dim);font-weight:500}.form small{order:3}.form b{order:-1}
+@media(max-width:430px){.form b{display:none}.odd{padding:8px 10px;font-size:.83rem}}
 /* ---------- share ---------- */
 .share{color:var(--text-dim);width:26px;height:26px;position:relative;display:inline-grid;place-items:center;border-radius:50%;flex:none;vertical-align:middle;margin:-4px -6px -4px 2px;touch-action:manipulation}
 .share::before{content:'';position:absolute;inset:-9px}
@@ -375,7 +389,7 @@ button.prof-line{width:100%;min-height:44px;align-items:center;text-align:left}
 <div id="gate">
   <div class="gate-card">
     <div class="gate-badge">F</div>
-    <h1>Flixify Forever</h1>
+    <h1>Flixify</h1>
     <p>League vault &mdash; enter the password your commissioner gave you.</p>
     <form class="gate-row" id="gform">
       <input id="pw" type="password" placeholder="Password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="League password">
@@ -394,7 +408,7 @@ button.prof-line{width:100%;min-height:44px;align-items:center;text-align:left}
 
 <main id="app"><div class="wrap" id="views"></div>
 <div class="wrap"><div class="foot">
-  <span>Flixify Forever &middot; dynasty since 2020 &middot; data from Sleeper</span>
+  <span>Flixify &middot; dynasty since 2020 &middot; data from Sleeper</span>
   <span><a href="/">&larr; varunraisinghal.com</a></span>
 </div></div></main>
 <script>

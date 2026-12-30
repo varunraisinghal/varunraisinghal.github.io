@@ -368,6 +368,11 @@
             .stat:last-child { border-bottom: none; }
             .metrics { grid-template-columns: 1fr; }
         }
+        @media (max-width: 350px) {
+            .nav-inner { padding-left: 10px; padding-right: 10px; gap: 4px; }
+            .nav-links a { padding: 8px 5px; font-size: 0.74rem; }
+            .nav-links .nav-movies, .nav-links .nav-cta { padding: 6px 7px; }
+        }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .reveal { opacity: 1; transform: none; transition: none; }
@@ -389,6 +394,7 @@
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#education">Education</a></li>
                 <li class="keep"><a href="/tv/">TV Wrapped</a></li>
+                <li class="keep"><a href="/Flixify/">Flixify</a></li>
                 <li class="keep"><a href="/movies/" class="nav-movies"><svg width="9" height="11" viewBox="0 0 9 11" fill="currentColor" aria-hidden="true"><path d="M0 0v11l9-5.5z"/></svg>Movies</a></li>
                 <li class="keep"><a href="VarunSinghalResume.pdf" class="nav-cta" download>Résumé</a></li>
             </ul>
