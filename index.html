@@ -708,7 +708,7 @@
                 <button type="button" class="vault-close" id="vaultClose" aria-label="Close">&times;</button>
             </div>
             <div id="vaultLocked">
-                <p class="vault-sub">These are locked for now. Want a look? <a href="mailto:varunraisinghal12@gmail.com?subject=CSCI%20571%20password">Email me</a> and I'll send the password.</p>
+                <p class="vault-sub"><b>Hint:</b> it's my full name, no space.</p>
                 <form id="vaultForm">
                     <div class="vault-pw"><input type="password" id="vaultPassword" placeholder="Password" autocomplete="current-password" aria-label="Password" required><button type="button" id="vaultShow" aria-label="Show password">Show</button></div>
                     <button type="submit" id="vaultSubmit">Unlock</button>
@@ -811,12 +811,12 @@
                 error.textContent = '';
                 submit.disabled = true;
                 try {
-                    document.getElementById('projectsList').innerHTML = await decrypt(input.value);
+                    document.getElementById('projectsList').innerHTML = await decrypt(input.value.toLowerCase().replace(/[^a-z0-9]/g, ''));
                     document.getElementById('vaultLocked').hidden = true;
                     document.getElementById('vaultOpen').hidden = false;
                     unlocked = true;
                 } catch (err) {
-                    error.textContent = 'Incorrect password.';
+                    error.textContent = 'Not quite. Try my first and last name together.';
                     input.select();
                 } finally {
                     submit.disabled = false;
