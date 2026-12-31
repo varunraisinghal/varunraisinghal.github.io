@@ -109,9 +109,8 @@
         }
         .nav-links .nav-cta:hover { color: var(--bg); background: #5ee3f5; }
 
-        .nav-links .nav-movies { display: inline-flex; align-items: center; gap: 7px; color: var(--text); border: 1px solid var(--border-strong); padding: 7px 13px; margin-left: 4px; }
-        .nav-links .nav-movies svg { color: #ef3640; flex-shrink: 0; }
-        .nav-links .nav-movies:hover { border-color: #ef3640; background: rgba(239, 54, 64, 0.12); }
+        .nav-links .nav-pic { display: inline-flex; align-items: center; gap: 7px; }
+        .nav-pic .ic { width: 18px; height: 18px; flex-shrink: 0; }
 
         .fun, .fun-menu { display: flex; align-items: center; gap: 4px; list-style: none; }
         .fun-btn { display: none; }
@@ -332,6 +331,11 @@
             background: var(--accent); color: var(--bg); cursor: pointer;
         }
         .vault button[type=submit]:disabled { opacity: 0.6; cursor: wait; }
+        .vault-sub a { color: var(--accent); }
+        .vault-pw { position: relative; flex: 1; min-width: 0; display: flex; }
+        .vault-pw input { width: 100%; padding-right: 66px; }
+        #vaultShow { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); min-width: 54px; height: 40px; background: none; border: 0; font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); cursor: pointer; }
+        #vaultShow:hover { color: var(--text); }
         .vault-error { color: #f87171; font-size: 0.85rem; min-height: 1.2em; margin-top: 8px; }
         .projects { display: flex; flex-direction: column; gap: 12px; }
         .project {
@@ -354,7 +358,7 @@
             .stat:nth-child(2) { border-right: none; }
             .stat:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
         }
-        @media (max-width: 800px) {
+        @media (max-width: 900px) {
             .nav-links > li:not(.keep) { display: none; }
             .fun { position: relative; }
             .fun-btn {
@@ -371,7 +375,8 @@
             }
             .fun.open .fun-menu { visibility: visible; opacity: 1; transform: none; }
             .nav-links .fun-menu a { display: flex; align-items: center; padding: 12px 14px; font-size: 0.95rem; color: var(--text); border: 0; border-radius: 12px; margin: 0; }
-            .nav-links .fun-menu .nav-movies { flex-direction: row-reverse; justify-content: space-between; }
+            .nav-links .fun-menu .nav-pic { gap: 12px; }
+            .fun-menu .ic { width: 24px; height: 24px; }
         }
         @media (max-width: 720px) {
             .job { grid-template-columns: 1fr; gap: 12px; padding: 24px; }
@@ -422,12 +427,12 @@
                 <li class="keep fun" id="fun">
                     <button type="button" class="fun-btn" id="funBtn" aria-expanded="false" aria-controls="funMenu">Fun<svg width="10" height="7" viewBox="0 0 10 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.2l4 4 4-4"/></svg></button>
                     <ul class="fun-menu" id="funMenu">
-                        <li><a href="/tv/">TV Wrapped</a></li>
-                        <li><a href="/Flixify/">Flixify</a></li>
-                        <li><a href="/movies/" class="nav-movies"><svg width="9" height="11" viewBox="0 0 9 11" fill="currentColor" aria-hidden="true"><path d="M0 0v11l9-5.5z"/></svg>Movies</a></li>
+                        <li><a href="/tv/" class="nav-pic"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 10l14 9h16l14-9v26c0 12-10 20-22 20S10 48 10 36z" fill="#f2994a"/><path d="M32 19v9M24 20v6M40 20v6" stroke="#b8642a" stroke-width="4" stroke-linecap="round"/><path d="M18 37q4 4 8 0M38 37q4 4 8 0" fill="none" stroke="#2b0f1e" stroke-width="3.500" stroke-linecap="round"/><path d="M29 43h6l-3 4z" fill="#2b0f1e"/></svg>TV Wrapped</a></li>
+                        <li><a href="/Flixify/" class="nav-pic"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-38 32 32)"><path d="M6 32C14 15 24 11 32 11s18 4 26 21C50 49 40 53 32 53S14 49 6 32z" fill="#b5642f"/><path d="M14 20.5c3.2 7.6 3.2 15.400 0 23M50 20.500c-3.200 7.600-3.200 15.400 0 23" fill="none" stroke="#fff" stroke-width="3.200"/><path d="M22 32h20M26 28v8M32 28v8M38 28v8" fill="none" stroke="#fff" stroke-width="2.800" stroke-linecap="round"/></g></svg>Flixify</a></li>
+                        <li><a href="/movies/" class="nav-pic"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 5h30a6 6 0 0 1 6 6v42a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6z" fill="#e8202a"/><path d="M25 20l17 12-17 12z" fill="#fff"/></svg>Movies</a></li>
                     </ul>
                 </li>
-                <li class="keep"><a href="VarunSinghalResume.pdf" class="nav-cta" download>Résumé</a></li>
+                <li class="keep"><a href="VarunSinghalResume.pdf" class="nav-cta" download>Resume</a></li>
             </ul>
         </div>
     </header>
@@ -437,7 +442,7 @@
 
         <!-- ================= HERO ================= -->
         <section class="hero">
-            <div class="eyebrow reveal"><span class="dot"></span>USC MS, Dec 2026 · Open to full-time</div>
+            <div class="eyebrow reveal"><span class="dot"></span>USC MS in AI · Open to full-time</div>
             <h1 class="name reveal"><span class="grad">Varun Singhal</span></h1>
             <p class="tagline reveal">Building software is how I get to be <em>creative</em>.</p>
             <p class="intro reveal">
@@ -445,11 +450,11 @@
                 the things I build to actually mean something. I'm always down to talk about ideas, share a few of mine, or
                 come up with something new together.
             </p>
-            <p class="prev reveal">Just finished my master's at <strong>USC</strong>, December 2026.<br>Previously at <strong>GEICO</strong>, <strong>Mercor</strong>, and <strong>AWS</strong></p>
+            <p class="prev reveal">Just finished my <strong>MS in Computer Science, AI</strong> at <strong>USC</strong>, December 2026.<br>Previously at <strong>GEICO</strong>, <strong>Mercor</strong>, and <strong>AWS</strong></p>
             <div class="actions reveal">
                 <a href="VarunSinghalResume.pdf" download class="btn btn-primary">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    Download résumé
+                    Download resume
                 </a>
                 <a href="mailto:varunraisinghal12@gmail.com" class="btn">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
@@ -703,9 +708,9 @@
                 <button type="button" class="vault-close" id="vaultClose" aria-label="Close">&times;</button>
             </div>
             <div id="vaultLocked">
-                <p class="vault-sub">These are locked for now.</p>
+                <p class="vault-sub">These are locked for now. Want a look? <a href="mailto:varunraisinghal12@gmail.com?subject=CSCI%20571%20password">Email me</a> and I'll send the password.</p>
                 <form id="vaultForm">
-                    <input type="password" id="vaultPassword" placeholder="Password" autocomplete="current-password" aria-label="Password" required>
+                    <div class="vault-pw"><input type="password" id="vaultPassword" placeholder="Password" autocomplete="current-password" aria-label="Password" required><button type="button" id="vaultShow" aria-label="Show password">Show</button></div>
                     <button type="submit" id="vaultSubmit">Unlock</button>
                 </form>
                 <div class="vault-error" id="vaultError" role="alert"></div>
@@ -790,6 +795,13 @@
             document.getElementById('projectsBtn').addEventListener('click', function () {
                 dialog.showModal();
                 if (!unlocked) input.focus();
+            });
+            document.getElementById('vaultShow').addEventListener('click', function () {
+                var show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                this.textContent = show ? 'Hide' : 'Show';
+                this.setAttribute('aria-label', this.textContent + ' password');
+                input.focus();
             });
             document.getElementById('vaultClose').addEventListener('click', function () { dialog.close(); });
             dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
